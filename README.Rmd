@@ -14,6 +14,7 @@ knitr::opts_chunk$set(
 # liverscoreR <a href="https://github.com/soren-damsholt/liverscoreR"><img src="man/figures/logo.png" align="right" height="138"/></a>
 
 <!-- badges: start -->
+
 [![R-CMD-check](https://github.com/soren-damsholt/liverscorer/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/soren-damsholt/liverscorer/actions/workflows/R-CMD-check.yaml) [![Codecov test coverage](https://codecov.io/gh/soren-damsholt/liverscorer/graph/badge.svg)](https://app.codecov.io/gh/soren-damsholt/liverscorer)
 
 <!-- badges: end -->
@@ -109,7 +110,7 @@ meld_data %>%
   mutate(meld2 = meld(
     creatinine = creatinine,
     bilirubin = bilirubin,
-    inr = inr, dialysis = FALSE,
+    inr = inr, dialysis = TRUE,
     unit = "SI"
   )) %>% 
   head()

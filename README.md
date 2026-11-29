@@ -122,17 +122,17 @@ meld_data %>%
   mutate(meld2 = meld(
     creatinine = creatinine,
     bilirubin = bilirubin,
-    inr = inr, dialysis = FALSE,
+    inr = inr, dialysis = TRUE,
     unit = "SI"
   )) %>% 
   head()
 #>   creatinine bilirubin inr meld meld2
-#> 1         60        67   1   12    12
-#> 2         42        98   2   21    21
-#> 3        113       111   2   24    24
-#> 4        126        70   2   23    23
-#> 5         74        63   2   19    19
-#> 6          3        48   1   10    10
+#> 1         60        67   1   12    25
+#> 2         42        98   2   21    34
+#> 3        113       111   2   24    35
+#> 4        126        70   2   23    33
+#> 5         74        63   2   19    32
+#> 6          3        48   1   10    24
 
 
 ## However you can also pass a vector of "TRUE" and "FALSE" per observation.
