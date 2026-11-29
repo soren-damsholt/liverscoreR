@@ -75,10 +75,10 @@ clif_ad <- function(age, creatinine, inr,
                     digits = 0, units = "US") {
   # Check that digits is either default or not provided
   if (!is.numeric(digits) ||
-    length(digits) != 1 ||
-    is.na(digits) ||
-    digits < 0 ||
-    digits %% 1 != 0) {
+        length(digits) != 1 ||
+        is.na(digits) ||
+        digits < 0 ||
+        digits %% 1 != 0) {
     stop("digits must be a single non-negative integer")
   }
 
@@ -119,12 +119,11 @@ clif_ad <- function(age, creatinine, inr,
     creatinine <- creatinine * 0.0113
   }
 
-  clif_ad <- 10 * (
-    0.03 * age +
-      0.66 * log(creatinine) +
-      1.71 * log(inr) +
-      0.88 * log(wbc) -
-      0.05 * sodium + 8)
+  clif_ad <- 10 * (0.03 * age +
+                     0.66 * log(creatinine) +
+                     1.71 * log(inr) +
+                     0.88 * log(wbc) -
+                     0.05 * sodium + 8)
 
   # Bounded between 0 and 100
   clif_ad <- pmin(pmax(clif_ad, 0), 100)

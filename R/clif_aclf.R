@@ -92,10 +92,10 @@ clif_aclf <- function(age, wbc, bilirubin, creatinine, encephalopathy,
   }
 
   if (!is.numeric(digits) ||
-    length(digits) != 1L ||
-    is.na(digits) ||
-    digits < 0 ||
-    digits %% 1 != 0) {
+        length(digits) != 1L ||
+        is.na(digits) ||
+        digits < 0 ||
+        digits %% 1 != 0) {
     stop("digits must be a single non-negative integer")
   }
 
@@ -124,11 +124,10 @@ clif_aclf <- function(age, wbc, bilirubin, creatinine, encephalopathy,
   )
 
   ## Input length validation
-  input_lengths <- c(
-    age = length(age),
-    wbc = length(wbc),
-    clif_of = length(clif_of_score)
-  )
+  input_lengths <- c(age = length(age),
+                     wbc = length(wbc),
+                     clif_of = length(clif_of_score)
+                     )
 
   if (length(unique(input_lengths)) != 1L) {
     stop("age, wbc and CLIF-C OF inputs must have the same length")
@@ -143,8 +142,8 @@ clif_aclf <- function(age, wbc, bilirubin, creatinine, encephalopathy,
 
   ## CLIF ACLF SCORE
   clif_c_aclf <- 10 * (0.33 * clif_of_score +
-    0.04 * age +
-    0.63 * log(wbc) - 2)
+                         0.04 * age +
+                         0.63 * log(wbc) - 2)
 
   ## Score is bounded between 0 and 100
   clif_c_aclf <- pmax(0, pmin(100, clif_c_aclf))

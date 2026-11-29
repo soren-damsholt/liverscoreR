@@ -65,17 +65,17 @@ MELD 3.0 follow the following formula:
 \deqn{MELD 3.0 = (1.33 \times female) +
          4.56 \times \log(bilirubin) +
          0.82 \times (137 - sodium) -
-         (0.24 \times (137 - sodium) \times \log(bilirubin)) + 
-         9.09 \times \log(inr) + 
+         (0.24 \times (137 - sodium) \times \log(bilirubin)) +
+         9.09 \times \log(inr) +
          11.14 \times \log(creatinine) +
          1.85 \times (3.5 - albumin) -
          (1.83 \times (3.5 - albumin) \times \log(creatinine)) + 6
-   
+
    }
 \item If the patient age is 12-17, the sex-independent formula is used:
 \deqn{MELD 3.0 = 4.56 \times \log(bilirubin) +
          0.82 \times (137 - sodium) -
-         (0.24 \times (137 - sodium) \times \log(bilirubin)) + 
+         (0.24 \times (137 - sodium) \times \log(bilirubin)) +
          9.09 \times \log(inr) +
          11.14 \times \log(creatinine) +
          1.85 \times (3.5 - albumin) -
@@ -86,31 +86,41 @@ MELD 3.0 is applicable to candidates aged 12 years or older, the function will s
 Missing input values are automatically handled as NA values, and will produce NAs.
 }
 \examples{
-  meld3(sex = "female", age = 22, creatinine = 1, bilirubin = 1,
-   inr = 1, sodium = 125, albumin = 3.6, dialysis = FALSE, units = "US")
-  # 17
-  
-  # This can be simplified to:
-  meld3("female", 22, 1, 1, 1, 125, 3.6)
-  
-  # SI units can be applied and are automatically converted to mg/dL and g/dL 
-  meld3(sex = "female", age = 22, creatinine = 88, bilirubin = 17,
-   inr = 1, sodium = 125, albumin = 36, units = "SI")
-  # 17
-  
-  # If the patient meets the dialysis criteria, creatinine is set to 3.0 mg/dL.
-  # This setting can be enabled by setting "dialysis" to TRUE
-  meld3(sex = "female", age = 22, creatinine = 88, bilirubin = 17, inr = 1,
-   sodium = 125, albumin = 36, units = "SI", dialysis = TRUE)
-  # 29
-  
-  # If the patient is aged below 18, the sex-independent formula is applied
-  meld3(sex = "male", age = 16, creatinine = 112, bilirubin = 80, inr = 2.0,
-   sodium = 136, albumin = 35, units = "SI", dialysis = FALSE)
-  # 24
-  meld3(sex = "male", age = 22, creatinine = 112, bilirubin = 80, inr = 2.0,
-   sodium = 136, albumin = 35, units = "SI", dialysis = FALSE)
-  # 22
+meld3(
+  sex = "female", age = 22, creatinine = 1, bilirubin = 1,
+  inr = 1, sodium = 125, albumin = 3.6, dialysis = FALSE, units = "US"
+)
+# 17
+
+# This can be simplified to:
+meld3("female", 22, 1, 1, 1, 125, 3.6)
+
+# SI units can be applied and are automatically converted to mg/dL and g/dL
+meld3(
+  sex = "female", age = 22, creatinine = 88, bilirubin = 17,
+  inr = 1, sodium = 125, albumin = 36, units = "SI"
+)
+# 17
+
+# If the patient meets the dialysis criteria, creatinine is set to 3.0 mg/dL.
+# This setting can be enabled by setting "dialysis" to TRUE
+meld3(
+  sex = "female", age = 22, creatinine = 88, bilirubin = 17, inr = 1,
+  sodium = 125, albumin = 36, units = "SI", dialysis = TRUE
+)
+# 29
+
+# If the patient is aged below 18, the sex-independent formula is applied
+meld3(
+  sex = "male", age = 16, creatinine = 112, bilirubin = 80, inr = 2.0,
+  sodium = 136, albumin = 35, units = "SI", dialysis = FALSE
+)
+# 24
+meld3(
+  sex = "male", age = 22, creatinine = 112, bilirubin = 80, inr = 2.0,
+  sodium = 136, albumin = 35, units = "SI", dialysis = FALSE
+)
+# 22
 }
 \references{
 Kim WR, Mannalithara A, Heimbach JK, Kamath PS, Asrani SK, Biggins SW, Wood NL, Gentry SE, Kwong AJ. MELD 3.0: The Model for End-Stage Liver Disease Updated for the Modern Era. Gastroenterology. 2021 Dec;161(6):1887-1895.e4. doi: 10.1053/j.gastro.2021.08.050. Epub 2021 Sep 3. PMID: 34481845; PMCID: PMC8608337.

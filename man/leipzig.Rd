@@ -88,30 +88,34 @@ urinary copper is below 1 x ULN. A post-challenge urinary copper of at least
 5 x ULN contributes 2 points.
 }
 \examples{
-leipzig(kayser_fleischer = TRUE,
-        neurological_symptoms = "absent",
-        ceruloplasmin = 0.25,
-        haemolytic_anemia = FALSE,
-        liver_copper = 0.5, 
-        rhodanine_granules = FALSE, 
-        urinary_copper = 1, 
-        urinary_copper_uln = 1, 
-        penicillamine_copper = NULL, 
-        mutated_chromosomes = 0)
+leipzig(
+  kayser_fleischer = TRUE,
+  neurological_symptoms = "absent",
+  ceruloplasmin = 0.25,
+  haemolytic_anemia = FALSE,
+  liver_copper = 0.5,
+  rhodanine_granules = FALSE,
+  urinary_copper = 1,
+  urinary_copper_uln = 1,
+  penicillamine_copper = NULL,
+  mutated_chromosomes = 0
+)
 # 2
 
-leipzig(kayser_fleischer = c(TRUE, FALSE, TRUE),
-        neurological_symptoms = c("absent", "mild", "severe"),
-        ceruloplasmin = c(0.25, 0.5, 1.5),
-        haemolytic_anemia = c(FALSE, TRUE, FALSE),
-        liver_copper = c(0.5, 2, 5), 
-        rhodanine_granules = c(FALSE, TRUE, FALSE),
-        urinary_copper = c(0.6, 1.5, 5), 
-        urinary_copper_uln = c(0.5, 1, 0.5), 
-        penicillamine_copper = c(0.5, 1, 0.5), 
-        mutated_chromosomes = c(0, 1, 2))
+leipzig(
+  kayser_fleischer = c(TRUE, FALSE, TRUE),
+  neurological_symptoms = c("absent", "mild", "severe"),
+  ceruloplasmin = c(0.25, 0.5, 1.5),
+  haemolytic_anemia = c(FALSE, TRUE, FALSE),
+  liver_copper = c(0.5, 2, 5),
+  rhodanine_granules = c(FALSE, TRUE, FALSE),
+  urinary_copper = c(0.6, 1.5, 5),
+  urinary_copper_uln = c(0.5, 1, 0.5),
+  penicillamine_copper = c(0.5, 1, 0.5),
+  mutated_chromosomes = c(0, 1, 2)
+)
 
-# 2, 5, 12       
+# 2, 5, 12
 }
 \references{
 European Association for the Study of the Liver. EASL-ERN

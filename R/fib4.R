@@ -88,7 +88,7 @@ fib4 <- function(age, asat, platelets, alat, digits = 2) {
   ## Age warning
   if (any(age >= 65 | age <= 35, na.rm = TRUE)) {
     warning("Use with caution when interpreting results for patients aged \u2265
-            35 or \u2265 years, as the score has been shown to be less reliable
+            35 or \u2265 65 years, as the score has been shown to be less reliable
             in these age groups")
   }
 

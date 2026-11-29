@@ -124,7 +124,7 @@ clif_of <- function(bilirubin, creatinine, inr, encephalopathy,
   }
   ## CATEGORICAL SETTINGS/LENGTH
   if (any(!is.na(encephalopathy) &
-    !encephalopathy %in% 0:4)) {
+          !encephalopathy %in% 0:4)) {
     stop("Encephalopathy (West-Haven grade) should be an integer between 0 and 4")
   }
 
@@ -159,10 +159,10 @@ clif_of <- function(bilirubin, creatinine, inr, encephalopathy,
 
   # Unit validation
   if (any(bilirubin <= 0, na.rm = TRUE) ||
-    any(creatinine <= 0, na.rm = TRUE) ||
-    any(inr <= 0, na.rm = TRUE) ||
-    any(map <= 0, na.rm = TRUE) ||
-    any(oxygen_ratio <= 0, na.rm = TRUE)
+      any(creatinine <= 0, na.rm = TRUE) ||
+      any(inr <= 0, na.rm = TRUE) ||
+      any(map <= 0, na.rm = TRUE) ||
+      any(oxygen_ratio <= 0, na.rm = TRUE)
   ) {
     stop("Bilirubin, creatinine, INR, MAP and PaO2/SpO2 must all be greater than 0")
   }

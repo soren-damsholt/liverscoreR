@@ -51,8 +51,8 @@ The MELD-Na calculation follows two steps:
 \item MELD(i) is calculated as:
 \deqn{
      MELD(i) = 10 \times round(
-       0.957 \times \log(Creatinine) + 
-       0.378 \times \log(Bilirubin) + 
+       0.957 \times \log(Creatinine) +
+       0.378 \times \log(Bilirubin) +
        1.120 \times \log(INR) + 0.643, digits = 10)}
 \item If MELD(i) > 11, the sodium adjustment is applied:
 \deqn{
@@ -68,21 +68,21 @@ This function implements the subsequent 2016 MELD-Na formulation
 adopted for livertransplant allocation in the United States.
 }
 \examples{
-  meldna(creatinine = 1, bilirubin = 1, inr = 1, sodium = 125, unit = "US", dialysis = FALSE) 
-  # 6. 
-  
-  # This can be simplified to:
-  meldna(1, 1, 1, 125)
-  
-  # SI units can be applied and are automatically converted to mg/dL
-  meldna(120, 80, 2, 125, unit = "SI", dialysis = FALSE)
-  # 30
-  
-  # If the patient has received haemodialysis, creatinine is hardcoded to 4.0. 
-  # This setting can be enabled by setting "dialysis" to TRUE
-  meldna(120, 80, 2, 125, unit = "SI", dialysis = TRUE)
-  # 36
-  
+meldna(creatinine = 1, bilirubin = 1, inr = 1, sodium = 125, unit = "US", dialysis = FALSE)
+# 6.
+
+# This can be simplified to:
+meldna(1, 1, 1, 125)
+
+# SI units can be applied and are automatically converted to mg/dL
+meldna(120, 80, 2, 125, unit = "SI", dialysis = FALSE)
+# 30
+
+# If the patient has received haemodialysis, creatinine is hardcoded to 4.0.
+# This setting can be enabled by setting "dialysis" to TRUE
+meldna(120, 80, 2, 125, unit = "SI", dialysis = TRUE)
+# 36
+
 }
 \references{
 Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,

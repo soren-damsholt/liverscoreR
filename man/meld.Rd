@@ -69,22 +69,22 @@ If one or more of the required input values are missing for an observation,
 the corresponding MELD values is returned as "NA".
 }
 \examples{
-  # US units (mg/dL)
-  meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = FALSE)
-  # 20
+# US units (mg/dL)
+meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = FALSE)
+# 20
 
-  # or simply:
-  meld(1.2, 3.0, 2.0)
+# or simply:
+meld(1.2, 3.0, 2.0)
 
-  #If the patient received dialysis at the time of sampling,
-  #creatinine is hard-coded to 4.0, regardless of measured value.
-  meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = TRUE)
-  # 32
+# If the patient received dialysis at the time of sampling,
+# creatinine is hard-coded to 4.0, regardless of measured value.
+meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = TRUE)
+# 32
 
-  #If you are using SI units, you need to change the "units" setting to "SI",
-  #which will then automatically convert your values before caluculating a MELD score.
-  meld(creatinine = 120, bilirubin = 80, inr = 2.0, units = "SI") 
-  # should return 23
+# If you are using SI units, you need to change the "units" setting to "SI",
+# which will then automatically convert your values before caluculating a MELD score.
+meld(creatinine = 120, bilirubin = 80, inr = 2.0, units = "SI")
+# should return 23
 }
 \references{
 Kamath PS, Wiesner RH, Malinchoc M, et al. A model to predict

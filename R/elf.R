@@ -54,10 +54,10 @@ elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") {
   }
 
   if (!is.numeric(digits) ||
-    length(digits) != 1L ||
-    is.na(digits) ||
-    digits < 0 ||
-    digits %% 1 != 0) {
+      length(digits) != 1L ||
+      is.na(digits) ||
+      digits < 0 ||
+      digits %% 1 != 0) {
     stop("digits must be a single non-negative integer")
   }
 
@@ -65,8 +65,8 @@ elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") {
   .check_scalar_choice(platform, c("centaur_xp", "centaur_cp"), "platform")
 
   if (any(HA <= 0, na.rm = TRUE) ||
-    any(PIIINP <= 0, na.rm = TRUE) ||
-    any(TIMP <= 0, na.rm = TRUE)) {
+      any(PIIINP <= 0, na.rm = TRUE) ||
+      any(TIMP <= 0, na.rm = TRUE)) {
     stop("HA, PIIINP and TIMP must all be greater than 0")
   }
 

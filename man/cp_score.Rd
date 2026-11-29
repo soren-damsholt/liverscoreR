@@ -79,28 +79,34 @@ liver diseases as of version 1.0.0.
 }
 \examples{
 # This function can calculate the Child-Pugh score for your data:
-cp_score(bilirubin = 2.2, albumin = 3.0,
- inr = 2, ascites = "slight", he = 2, units = "US")
+cp_score(
+  bilirubin = 2.2, albumin = 3.0,
+  inr = 2, ascites = "slight", he = 2, units = "US"
+)
 # 10
 
 # Or using positional arguments:
 cp_score(2.2, 3.0, 2, "slight", 2, "US")
 
-# If your measurements use the SI system you can toggle that setting with 
-# 'units'. This will internally convert your bilirubin and albumin before 
+# If your measurements use the SI system you can toggle that setting with
+# 'units'. This will internally convert your bilirubin and albumin before
 # calculating the score.
-cp_score(bilirubin = 40, albumin = 30, inr = 2,
- ascites = "slight", he = 2, units = "SI")
+cp_score(
+  bilirubin = 40, albumin = 30, inr = 2,
+  ascites = "slight", he = 2, units = "SI"
+)
 
 
 # This function is fully vectorized, so you should be able to apply it to your
 # entire dataset:
-cp_score(bilirubin = c(20, 40, 60),
-         albumin = c(40, 30, 20),
-         inr = c(1.2, 1.8, 2.5),
-         ascites = c("absent", "slight", "moderate"),
-         he = c(0, 2, 4),
-         units = "SI")
+cp_score(
+  bilirubin = c(20, 40, 60),
+  albumin = c(40, 30, 20),
+  inr = c(1.2, 1.8, 2.5),
+  ascites = c("absent", "slight", "moderate"),
+  he = c(0, 2, 4),
+  units = "SI"
+)
 # 5 10 15
 }
 \references{
