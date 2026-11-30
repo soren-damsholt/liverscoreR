@@ -11,8 +11,7 @@
 #'   case creatinine is hardcoded to 4 (mg/dL). The MELD calculation follows
 #'   this formula:
 #' \enumerate{
-#'  \deqn{
-#'  MELD = 10 \times round(
+#'  \deqn{MELD = 10 \times round(
 #'    0.957 \times \log(Creatinine) +
 #'    0.378 \times \log(Bilirubin)+
 #'    1.120\times \log(INR) + 0.643, digits = 10)}}
@@ -30,23 +29,23 @@
 #'
 #' @seealso [meldna()], [meld3()]
 #'
-#' @param creatinine Serum creatinine in either mg/dL (US units) or μmol/L (SI
-#'   units).
-#' @param bilirubin Serum total bilirubin in either mg/dL (US units) or μmol/L
-#'   (SI units).
+#' @param creatinine Serum creatinine in either mg/dL (US units) or \eqn{\mu}{u}
+#' mol/L (SI units).
+#' @param bilirubin Serum total bilirubin in either mg/dL (US units) or 
+#' \eqn{\mu}{u}mol/L (SI units).
 #' @param inr International normalized ratio of coagulation factor II, VII and
 #'   X.
 #' @param dialysis Logical parameter setting if the patient is on hemodialysis
 #'   at the time of measurement (default = FALSE), if TRUE, then creatinine is
 #'   hard-coded to 4.0 mg/dL before calculation.
 #' @param units Parameter setting if the measurements are based on "US" units
-#'   (mg/dL) or SI units (μmol/L). Default value is "US". If the setting is
-#'   changed to "SI", creatinine and bilirubin will be converted to mg/dL by
-#'   multiplying their respective conversion factor.
+#'   (mg/dL) or SI units (\eqn{\mu}{u} mol/L). Default value is "US". If the
+#'   setting is changed to "SI", creatinine and bilirubin will be converted to
+#'   mg/dL by multiplying their respective conversion factor.
 #' @param creatinine_conversion_factor Factor multiplied to creatinine to
-#'   convert from μmol/L to mg/dL (default = 0.0113).
+#'   convert from \eqn{\mu}{u} mol/L to mg/dL (default = 0.0113).
 #' @param bilirubin_conversion_factor Factor multiplied to bilirubin to convert
-#'   from μmol/L to mg/dL (default = 0.0584).
+#'   from \eqn{\mu}{u} mol/L to mg/dL (default = 0.0584).
 #' @param digits Integer setting the number of digits the final score is rounded
 #'   to (default = 0)
 #'

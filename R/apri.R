@@ -9,7 +9,7 @@
 #'
 #' The score is calculated as:
 #' \deqn{
-#' APRI = \fraq{AST / AST_[ULN]}{platelets}\times 100}
+#' APRI = \frac{AST / AST_{ULN}}{platelets} \times 100}
 #'
 #' where AST and its ULN are expressed in U/L and platelet count in \eqn{10^9/L}.
 #' `ast_uln` may be supplied as a scalar, in which case it is applied to all

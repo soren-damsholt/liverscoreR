@@ -64,9 +64,9 @@
 #'   supplied in 'SI' units or 'US' units (default). If 'SI' is chosen, the
 #'   values are automatically converted to mg/dL in the function.
 #' @param bilirubin_conversion_factor Factor multiplied to bilirubin to convert
-#'   from μmol/L to mg/dL (default = 0.0584).
+#'   from \eqn{\mu}{u}mol/L to mg/dL (default = 0.0584).
 #' @param creatinine_conversion_factor Factor multiplied to creatinine to
-#'   convert from μmol/L to mg/dL (default = 0.0113).
+#'   convert from \eqn{\mu}{u}mol/L to mg/dL (default = 0.0113).
 #' @param .warn_missing_data Logical setting defining if missing data should
 #'   produce a warning. Default = TRUE. This is a global package option.
 #'

@@ -1,59 +1,70 @@
 #' Model for End-stage Liver Disease - Sodium score
 #'
-#' Calculates the Model for End-Stage Liver Disease incorporating serum sodium (MELD-Na) score.
-#' The calculation follows the 2016 MELD-Na formulation
+#' Calculates the Model for End-Stage Liver Disease incorporating serum sodium
+#' (MELD-Na) score. The calculation follows the 2016 MELD-Na formulation
 #'
-#' @details
-#' The MELD-Na score is calculated from S-creatinine, S-bilirubin, INR and S-sodium.
-#' Creatinine, bilirubin and INR are bounded so values < 1 are set to 1. Sodium is bounded between
-#' 125 and 137 Both US and SI units are applicable for this function. If SI units is selected, the units are automatically converted to mg/dl before calculation.
-#' The MELD-Na calculation follows two steps:
+#' @details The MELD-Na score is calculated from S-creatinine, S-bilirubin, INR
+#' and S-sodium. Creatinine, bilirubin and INR are bounded so values < 1 are set
+#' to 1. Sodium is bounded between 125 and 137 Both US and SI units are
+#' applicable for this function. If SI units is selected, the units are
+#' automatically converted to mg/dl before calculation. The MELD-Na calculation
+#' follows two steps:
 #' \enumerate{
 #'    \item MELD(i) is calculated as:
-#'    \deqn{
-#'      MELD(i) = 10 \times round(
+#'    \deqn{MELD(i) = 10 \times round(
 #'        0.957 \times \log(Creatinine) +
 #'        0.378 \times \log(Bilirubin) +
 #'        1.120 \times \log(INR) + 0.643, digits = 10)}
 #'    \item If MELD(i) > 11, the sodium adjustment is applied:
-#'    \deqn{
-#'      MELDNa = MELD(i) + 1.32(137-Na)-
+#'    \deqn{MELDNa = MELD(i) + 1.32(137-Na)-
 #'        0.033\,MELD(i)(137-Na)
 #'      }
 #'    }
 #'
-#' If one or more required input values are missing for an observation, the corresponding MELD-Na score is returned as "Na"
+#' If one or more required input values are missing for an observation, the
+#' corresponding MELD-Na score is returned as "Na"
 #'
-#' The original MELD-Na model was described by Kim et al. (2008).
-#' This function implements the subsequent 2016 MELD-Na formulation
-#' adopted for livertransplant allocation in the United States.
+#' The original MELD-Na model was described by Kim et al. (2008). This function
+#' implements the subsequent 2016 MELD-Na formulation adopted for
+#' livertransplant allocation in the United States.
 #'
-#' @references
-#' Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
-#' Edwards E, Therneau TM. Hyponatremia and mortality among patients
-#' on the liver-transplant waiting list. N Engl J Med.
-#' 2008;359(10):1018-1026. doi:10.1056/NEJMoa0801209.
+#' @references Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
+#' Edwards E, Therneau TM. Hyponatremia and mortality among patients on the
+#' liver-transplant waiting list. N Engl J Med. 2008;359(10):1018-1026.
+#' doi:10.1056/NEJMoa0801209.
 #'
-#' United Network for Organ Sharing (UNOS). Policy and system changes
-#' effective January 11, 2016, adding serum sodium to MELD calculation.
+#' United Network for Organ Sharing (UNOS). Policy and system changes effective
+#' January 11, 2016, adding serum sodium to MELD calculation.
 #'
 #' @seealso [meld()] for the original MELD score
 #'
-#' @param creatinine Serum creatinine in either mg/dL (US units) or μmol/L (SI units).
-#' @param bilirubin  Serum total bilirubin in either mg/dL (US units) or μmol/L (SI units).
-#' @param inr International normalized ratio of coagulation factor II, VII and X.
+#' @param creatinine Serum creatinine in either mg/dL (US units) or \eqn{\mu}{u}
+#'   mol/L (SI units).
+#' @param bilirubin  Serum total bilirubin in either mg/dL (US units) or
+#'   \eqn{\mu}{u} mol/L (SI units).
+#' @param inr International normalized ratio of coagulation factor II, VII and
+#'   X.
 #' @param sodium Serum sodium in mmol/L.
-#' @param unit Parameter setting if the measurements are based on "US" units (mg/dL) or SI units (μmol/L). Default value is "US". If the setting is changed to "SI", creatinine and bilirubin will be converted to mg/dL by multiplying their respective conversion factor.
-#' @param dialysis Logical parameter setting if the patient is on hemodialysis at the time of measurement (default = FALSE), if TRUE, then creatinine is hard-coded to 4.0 mg/dL before calculation.
-#' @param creatinine_conversion_factor Factor multiplied to creatinine to convert from μmol/L to mg/dL (default = 0.0113).
-#' @param bilirubin_conversion_factor Factor multiplied to bilirubin to convert from μmol/L to mg/dL (default = 0.0584).
-#' @param digits Integer setting the number of digits the final score is rounded to (default = 0)
+#' @param unit Parameter setting if the measurements are based on "US" units
+#'   (mg/dL) or SI units (\eqn{\mu}{u} mol/L). Default value is "US". If the
+#'   setting is changed to "SI", creatinine and bilirubin will be converted to
+#'   mg/dL by multiplying their respective conversion factor.
+#' @param dialysis Logical parameter setting if the patient is on hemodialysis
+#'   at the time of measurement (default = FALSE), if TRUE, then creatinine is
+#'   hard-coded to 4.0 mg/dL before calculation.
+#' @param creatinine_conversion_factor Factor multiplied to creatinine to
+#'   convert from \eqn{\mu}{u} mol/L to mg/dL (default = 0.0113).
+#' @param bilirubin_conversion_factor Factor multiplied to bilirubin to convert
+#'   from \eqn{\mu}{u} mol/L to mg/dL (default = 0.0584).
+#' @param digits Integer setting the number of digits the final score is rounded
+#'   to (default = 0)
 #'
 #' @returns A numeric vector of MELD-Na scores rounded to the nearest integer
 #' @export
 #'
 #' @examples
-#' meldna(creatinine = 1, bilirubin = 1, inr = 1, sodium = 125, unit = "US", dialysis = FALSE)
+#' meldna(creatinine = 1, bilirubin = 1, inr = 1,
+#'  sodium = 125, unit = "US", dialysis = FALSE)
 #' # 6.
 #'
 #' # This can be simplified to:
@@ -67,9 +78,10 @@
 #' # This setting can be enabled by setting "dialysis" to TRUE
 #' meldna(120, 80, 2, 125, unit = "SI", dialysis = TRUE)
 #' # 36
-#'
-meldna <- function(creatinine, bilirubin, inr, sodium, unit = "US", dialysis = FALSE,
-                   creatinine_conversion_factor = 0.0113, bilirubin_conversion_factor = 0.0584,
+meldna <- function(creatinine, bilirubin, inr, sodium,
+                   unit = "US", dialysis = FALSE,
+                   creatinine_conversion_factor = 0.0113,
+                   bilirubin_conversion_factor = 0.0584,
                    digits = 0) {
   # Catch if unit or dialysis is formatted wrong
   .check_scalar_choice(unit, c("SI", "US"), "unit")

@@ -75,8 +75,7 @@ Index calculator:
 
 The LFI is then calculated following the formula provided by Lai et al.
 (2017):
-\deqn{
-LFI =
+\deqn{LFI =
 -0.330 \times sex\text{-}adjusted\ grip +
 -2.529 \times chair\ stands\ per\ second +
 -0.040 \times balance\ time + 6

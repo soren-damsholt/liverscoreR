@@ -31,8 +31,7 @@ patient-level values return \code{NA} for the corresponding score.
 FIB-4 was originally developed by Sterling et al. (2006) using age,
 AST, ALT, and platelet count:
 
-\deqn{
-FIB-4 =
+\deqn{FIB-4 =
 \frac{Age \times AST}
 {platelets \times \sqrt{ALT}}
 }
