@@ -25,8 +25,8 @@ preferred-citation:
   year: '2026'
   notes: R package version 0.1.0
   url: https://github.com/soren-damsholt/liverscoreR
-repository-code: https://github.com/soren-damsholt/liverscorer
-url: https://github.com/soren-damsholt/liverscorer
+repository-code: https://github.com/soren-damsholt/liverscoreR
+url: https://github.com/soren-damsholt/liverscoreR
 contact:
 - family-names: Damsholt
   given-names: Søren

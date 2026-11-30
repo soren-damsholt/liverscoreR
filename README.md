@@ -3,9 +3,9 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/soren-damsholt/liverscorer/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/soren-damsholt/liverscorer/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/soren-damsholt/liverscoreR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/soren-damsholt/liverscoreR/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
-coverage](https://codecov.io/gh/soren-damsholt/liverscorer/graph/badge.svg)](https://app.codecov.io/gh/soren-damsholt/liverscorer)
+coverage](https://codecov.io/gh/soren-damsholt/liverscoreR/graph/badge.svg)](https://app.codecov.io/gh/soren-damsholt/liverscoreR)
 
 <!-- badges: end -->
 
@@ -47,7 +47,7 @@ You can install the development version of liverscoreR from
 
 ``` r
 # install.packages("pak")
-pak::pak("soren-damsholt/liverscorer")
+pak::pak("soren-damsholt/liverscoreR")
 ```
 
 ## Example

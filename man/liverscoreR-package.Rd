@@ -13,8 +13,8 @@ A data package that provides fully vectorized functions of clinical scores commo
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/soren-damsholt/liverscorer}
-  \item Report bugs at \url{https://github.com/soren-damsholt/liverscorer/issues}
+  \item \url{https://github.com/soren-damsholt/liverscoreR}
+  \item Report bugs at \url{https://github.com/soren-damsholt/liverscoreR/issues}
 }
 
 }
