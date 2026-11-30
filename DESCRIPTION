@@ -1,6 +1,6 @@
 Package: liverscoreR
 Title: Collection of Clinical Scores used in Hepatology
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person(given = "Søren", family = "Damsholt", email = "soerdm@clin.au.dk",
           role = c("aut", "cre"),
