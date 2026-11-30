@@ -61,10 +61,10 @@ supplied in 'SI' units or 'US' units (default). If 'SI' is chosen, the
 values are automatically converted to mg/dL in the function.}
 
 \item{bilirubin_conversion_factor}{Factor multiplied to bilirubin to convert
-from μmol/L to mg/dL (default = 0.0584).}
+from \eqn{\mu}{u}mol/L to mg/dL (default = 0.0584).}
 
 \item{creatinine_conversion_factor}{Factor multiplied to creatinine to
-convert from μmol/L to mg/dL (default = 0.0113).}
+convert from \eqn{\mu}{u}mol/L to mg/dL (default = 0.0113).}
 
 \item{.warn_missing_data}{Logical setting defining if missing data should
 produce a warning. Default = TRUE. This is a global package option.}
@@ -94,20 +94,26 @@ If any required patient-level measurement is missing, the corresponding total
 CLIF-C OF score is returned as \code{NA}.
 }
 \examples{
-clif_of(6, 2, 2, 2, 70, 340, rrt = FALSE, vasopressors = FALSE, units = "US",
- oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE)
+clif_of(6, 2, 2, 2, 70, 340,
+  rrt = FALSE, vasopressors = FALSE, units = "US",
+  oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE
+)
 # 10
 
 # The function handles SI units and internally converts them to mg/dL before calculating the score.
-clif_of(120, 80, 2, 2, 70, 340, rrt = FALSE, vasopressors = FALSE, units = "SI",
- oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE)
-#9
+clif_of(120, 80, 2, 2, 70, 340,
+  rrt = FALSE, vasopressors = FALSE, units = "SI",
+  oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE
+)
+# 9
 
 # This function is fully vectorized, so it can calculate multiple values at once:
-clif_of(bilirubin = c(12,8,6) , creatinine = c(3.3, 2, 1), inr = c(2, 1.8, 1.2),
- encephalopathy = c(0, 2, 4), map = c(60, 70, 80), rrt = c(FALSE, TRUE, FALSE),
+clif_of(
+  bilirubin = c(12, 8, 6), creatinine = c(3.3, 2, 1), inr = c(2, 1.8, 1.2),
+  encephalopathy = c(0, 2, 4), map = c(60, 70, 80), rrt = c(FALSE, TRUE, FALSE),
   vasopressors = c(TRUE, FALSE, TRUE), units = "US", oxygen_ratio_type = "spo2",
-   oxygen_ratio = c(358, 350, 214), mechanical_ventilation = c(FALSE, TRUE, TRUE))
+  oxygen_ratio = c(358, 350, 214), mechanical_ventilation = c(FALSE, TRUE, TRUE)
+)
 # 12 12 13
 }
 \references{

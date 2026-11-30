@@ -1,0 +1,9 @@
+bibentry(
+  bibtype = "Manual",
+  title = "liverscoreR: Collection of clinical hepatology scores",
+  author = person(given = "Søren",
+                  family = "Damsholt"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/soren-damsholt/liverscoreR"
+)

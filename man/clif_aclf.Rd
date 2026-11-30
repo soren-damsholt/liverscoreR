@@ -90,12 +90,14 @@ the CLIF-C OF score in \code{\link[=clif_of]{clif_of()}}. If any required patien
 is missing, the corresponding total CLIF-C ACLF score is returned as \code{NA}.
 }
 \examples{
-clif_aclf(age = c(60, 80, 90), wbc = c(30, 50, 80),
- bilirubin = c(80, 20, 250), creatinine = c(80, 120, 130),
+clif_aclf(
+  age = c(60, 80, 90), wbc = c(30, 50, 80),
+  bilirubin = c(80, 20, 250), creatinine = c(80, 120, 130),
   encephalopathy = c(1, 2, 3), inr = c(2, 1, 2.5),
-   map = c(70, 65, 66), oxygen_ratio = c(340, 280, 240),
-    rrt = FALSE, vasopressors = FALSE, units = "SI",
-     oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE)
+  map = c(70, 65, 66), oxygen_ratio = c(340, 280, 240),
+  rrt = FALSE, vasopressors = FALSE, units = "SI",
+  oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE
+)
 # 52 66 90
 }
 \references{

@@ -63,16 +63,18 @@ clif_ad(age = 50, creatinine = 2, inr = 2, wbc = 20, sodium = 137, unit = "US")
 # Arguments may also be supplied positionally:
 clif_ad(50, 2, 2, 20, 137)
 # 69
- 
+
 # Creatinine supplied in SI units is converted internally to mg/dL.
 clif_ad(age = 50, creatinine = 90, inr = 2, wbc = 20, sodium = 137, unit = "SI")
 # 65
 
 # The function is fully vectorized:
-clif_ad(age = c(50, 70, 22), creatinine = c(90, 120, 70),
- inr = c(2, 1.8, 2.2), wbc = c(20, 60, 11),
-  sodium = c(137, 122, 140), unit = "SI")
- # 65, 88, 50
+clif_ad(
+  age = c(50, 70, 22), creatinine = c(90, 120, 70),
+  inr = c(2, 1.8, 2.2), wbc = c(20, 60, 11),
+  sodium = c(137, 122, 140), unit = "SI"
+)
+# 65, 88, 50
 }
 \references{
 Jalan, R., Pavesi, M., Saliba, F., Amorós, A., Fernandez, J.,

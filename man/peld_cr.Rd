@@ -145,7 +145,7 @@ logical vector matching the patient-level input length. Missing inputs will
 produce a NA value for the corresponding observation.
 }
 \examples{
- peld_cr(
+peld_cr(
   age_years = 2,
   age_at_measurement = 24,
   sex = "female",
@@ -154,10 +154,11 @@ produce a NA value for the corresponding observation.
   albumin = 3.2,
   bilirubin = 2.5,
   inr = 1.4,
-  creatinine = 0.4)
-  # 17
-  
-  # Supply a minimum growth z-score from an alternative growth reference
+  creatinine = 0.4
+)
+# 17
+
+# Supply a minimum growth z-score from an alternative growth reference
 peld_cr(
   age_years = 2,
   albumin = 3.2,
