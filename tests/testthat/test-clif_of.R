@@ -47,13 +47,14 @@ test_that("CLIF-C OF treatments override the corresponding measurements", {
     expect_equal(do.call(clif_of, args), c(8, 8), info = setting)
   }
   expect_equal(clif_of(1, 1, 1, 0, 80, 400,
-    rrt = TRUE,
-    vasopressors = TRUE, mechanical_ventilation = TRUE
-  ), 12)
+                       rrt = TRUE,
+                       vasopressors = TRUE,
+                       mechanical_ventilation = TRUE),
+               12)
   expect_equal(clif_of(1, 1, 1, 0, 80, 400,
-    oxygen_ratio_type = "spo2",
-    mechanical_ventilation = TRUE
-  ), 8)
+                       oxygen_ratio_type = "spo2",
+                       mechanical_ventilation = TRUE),
+               8)
 })
 
 test_that("CLIF-C OF converts SI units with default and custom factors", {
@@ -92,24 +93,32 @@ test_that("CLIF-C OF rejects invalid settings and West-Haven grades", {
     for (value in list(1, "TRUE", NA, logical(0), c(TRUE, FALSE))) {
       args <- baseline
       args[[setting]] <- value
-      expect_error(do.call(clif_of, args), "must be TRUE or FALSE|must have length 1")
+      expect_error(do.call(clif_of, args),
+                   "must be TRUE or FALSE|must have length 1")
     }
   }
 })
 
 test_that("clif_of validates every patient input type and length", {
-  baseline <- list(bilirubin = 1, creatinine = 1, inr = 1, encephalopathy = 0, map = 80, oxygen_ratio = 400)
+  baseline <- list(bilirubin = 1, creatinine = 1, inr = 1,
+                   encephalopathy = 0, map = 80, oxygen_ratio = 400)
   for (name in names(baseline)) {
     for (value in list("1", TRUE, factor("1"))) {
       inputs <- baseline
       inputs[[name]] <- value
-      expect_error(do.call(clif_of, inputs), "numeric", info = name)
+      expect_error(do.call(clif_of, inputs),
+                   "numeric",
+                   info = name)
     }
     inputs <- baseline
     inputs[[name]] <- numeric(0)
-    expect_error(do.call(clif_of, inputs), "at least one observation", info = name)
+    expect_error(do.call(clif_of, inputs),
+                 "at least one observation",
+                 info = name)
     inputs[[name]] <- rep(baseline[[name]], 2)
-    expect_error(do.call(clif_of, inputs), "same length", info = name)
+    expect_error(do.call(clif_of, inputs),
+                 "same length",
+                 info = name)
   }
 })
 
@@ -140,12 +149,15 @@ test_that("clif_of propagates missing data only to the affected patient", {
 })
 
 test_that("clif_of rejects nonpositive measurements", {
-  baseline <- list(bilirubin = 1, creatinine = 1, inr = 1, encephalopathy = 0, map = 80, oxygen_ratio = 400)
+  baseline <- list(bilirubin = 1, creatinine = 1, inr = 1,
+                   encephalopathy = 0, map = 80, oxygen_ratio = 400)
   for (name in setdiff(names(baseline), "encephalopathy")) {
     for (value in c(0, -1)) {
       inputs <- baseline
       inputs[[name]] <- value
-      expect_error(do.call(clif_of, inputs), "negative or zero|greater than 0", info = name)
+      expect_error(do.call(clif_of, inputs),
+                   "negative or zero|greater than 0",
+                   info = name)
     }
   }
 })

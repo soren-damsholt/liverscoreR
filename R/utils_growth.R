@@ -1,11 +1,11 @@
 .interpolate_growth <- function(age_months, reference) {
   if (!is.numeric(age_months) || length(age_months) != 1L ||
-    is.na(age_months) || age_months < 0) {
+        is.na(age_months) || age_months < 0) {
     stop("age_months must be as single non-negative value")
   }
 
   if (age_months < min(reference$age_months) ||
-    age_months > max(reference$age_months)) {
+        age_months > max(reference$age_months)) {
     stop("age_months is ouside the available growth reference range")
   }
 
@@ -93,8 +93,8 @@
 
   for (i in seq_len(n)) {
     if (is.na(measurement[i]) ||
-      is.na(age_months[[i]]) ||
-      is.na(sex[i])) {
+          is.na(age_months[[i]]) ||
+          is.na(sex[i])) {
       next
     }
 

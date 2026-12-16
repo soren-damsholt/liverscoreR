@@ -31,7 +31,7 @@
 #' Patient-level input vectors must all have the same length; scalar recycling
 #' of clinical measurements is not performed.
 #'
-#' @references 
+#' @references
 #'  Lai JC, Covinsky KE, Dodge JL, Boscardin WJ, Segev DL, Roberts
 #'  JP, Feng S. Development of a novel frailty index to predict mortality in
 #'  patients with end-stage liver disease. Hepatology. 2017 Aug;66(2):564-574.
@@ -80,9 +80,14 @@
 #' # 3.81
 #'
 #' # This function is also vectorized:
-#' lfi(c(25, 30, 45), c(26, 28, 42), c(27, 32, 49), c(10, 8.3, 6), c(10, 10, 10),
-#'   c(10, 10, 10), c(6, 9.5, 10),
-#'   sex = c("male", "female", "male")
+#' lfi(c(25, 30, 45),
+#'     c(26, 28, 42),
+#'     c(27, 32, 49),
+#'     c(10, 8.3, 6),
+#'     c(10, 10, 10),
+#'     c(10, 10, 10),
+#'     c(6, 9.5, 10),
+#'     c("male", "female", "male")
 #' )
 #' # 3.97 2.87 2.32
 #'
@@ -93,17 +98,17 @@ lfi <- function(grip1 = NULL, grip2 = NULL, grip3 = NULL, time_to_stand,
   # Input type validation
   # Check if the grip option i set correctly
   if (!is.logical(grip_option) ||
-    length(grip_option) != 1 ||
-    is.na(grip_option)) {
+        length(grip_option) != 1 ||
+        is.na(grip_option)) {
     stop("grip_option must be TRUE or FALSE")
   }
 
   # Check that digits is either default or not provided
   if (!is.numeric(digits) ||
-    length(digits) != 1 ||
-    is.na(digits) ||
-    digits < 0 ||
-    digits %% 1 != 0) {
+        length(digits) != 1 ||
+        is.na(digits) ||
+        digits < 0 ||
+        digits %% 1 != 0) {
     stop("digits must be a single non-negative integer")
   }
 

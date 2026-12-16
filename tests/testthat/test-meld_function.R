@@ -4,9 +4,9 @@ test_that("Testing that meld score calculates correctly (US + no dialysis)", {
     units = "US", dialysis = FALSE
   )
   expected <- round((0.957 * log(1.2) +
-    0.378 * log(5) +
-    1.120 * log(2) +
-    0.643) * 10)
+                       0.378 * log(5) +
+                       1.120 * log(2) +
+                       0.643) * 10)
   expect_equal(calculated, expected)
 })
 
@@ -16,9 +16,9 @@ test_that("Testing that meld score calculates correctly (US + dialysis)", {
     inr = 2.0, units = "US", dialysis = TRUE
   )
   expected <- round((0.957 * log(4) +
-    0.378 * log(5) +
-    1.120 * log(2) +
-    0.643) * 10)
+                       0.378 * log(5) +
+                       1.120 * log(2) +
+                       0.643) * 10)
   expect_equal(calculated, expected)
 })
 
@@ -28,9 +28,9 @@ test_that("Testing that meld score calculates correctly (SI + no dialysis)", {
     dialysis = FALSE
   )
   expected <- round((0.957 * log(120 * 0.0113) +
-    0.378 * log(80 * 0.0584) +
-    1.120 * log(2) +
-    0.643) * 10)
+                       0.378 * log(80 * 0.0584) +
+                       1.120 * log(2) +
+                       0.643) * 10)
   expect_equal(calculated, expected)
 })
 
@@ -40,9 +40,9 @@ test_that("Testing that meld score calculates correctly (SI + dialysis)", {
     units = "SI", dialysis = TRUE
   )
   expected <- round((0.957 * log(4) +
-    0.378 * log(80 * 0.0584) +
-    1.120 * log(2) +
-    0.643) * 10)
+                       0.378 * log(80 * 0.0584) +
+                       1.120 * log(2) +
+                       0.643) * 10)
   expect_equal(calculated, expected)
 })
 
@@ -53,9 +53,9 @@ test_that("MELD values below 1 are set to 1", {
   )
 
   expected <- round((0.957 * log(1) +
-    0.378 * log(1) +
-    1.120 * log(1) +
-    0.643) * 10)
+                       0.378 * log(1) +
+                       1.120 * log(1) +
+                       0.643) * 10)
   expect_equal(calculated, expected)
 })
 
@@ -129,13 +129,11 @@ test_that("Creatinine is bounded between 1 and 4", {
 test_that("Invalid input lengths throws error", {
   expect_error(meld(creatinine = numeric(0),
                     bilirubin = 2,
-                    inr = 2)
-               )
+                    inr = 2))
 })
 
 test_that("Input lengths must have the same length", {
   expect_error(meld(creatinine = c(1, 2),
                     bilirubin = 2,
-                    inr = 2)
-               )
+                    inr = 2))
 })

@@ -182,7 +182,8 @@ test_that("PELD-Cr uses sex-specific CDC growth references", {
 
   expected <- peld_cr(
     age_years = c(2, 2), albumin = c(3.2, 3.2), bilirubin = c(2.5, 2.5),
-    inr = c(1.4, 1.4), creatinine = c(0.4, 0.4), growth_z = pmin(z_height, z_weight)
+    inr = c(1.4, 1.4), creatinine = c(0.4, 0.4),
+    growth_z = pmin(z_height, z_weight)
   )
 
   expect_equal(calculated, expected)
@@ -404,7 +405,8 @@ test_that("PELD-Cr applies dialysis status independently by observation", {
 
   expected <- peld_cr(
     age_years = rep(2, 4), albumin = rep(1.5, 4),
-    bilirubin = rep(5, 4), inr = rep(2.5, 4), creatinine = c(0.4, 1.3, 0.4, 1.3),
+    bilirubin = rep(5, 4), inr = rep(2.5, 4),
+    creatinine = c(0.4, 1.3, 0.4, 1.3),
     growth_z = rep(-3, 4), dialysis = FALSE
   )
 
@@ -527,10 +529,15 @@ test_that("PELD-Cr applies the creatinine conversion factor correctly", {
 })
 
 # Missingness
-test_that("PELD-Cr handles missing required inputs with external growth z-scores", {
+test_that("PELD-Cr handles missing inputs with external growth z-scores", {
   base_inputs <- list(
-    age_years = 2, albumin = 1.5, bilirubin = 5,
-    inr = 2.5, creatinine = 0.6, growth_z = -3, dialysis = FALSE
+    age_years = 2,
+    albumin = 1.5,
+    bilirubin = 5,
+    inr = 2.5,
+    creatinine = 0.6,
+    growth_z = -3,
+    dialysis = FALSE
   )
 
   for (input in names(base_inputs)) {
@@ -578,8 +585,8 @@ test_that("PELD-Cr propagates missingness independently by observation", {
     calculated <- peld_cr(
       age_years = c(2, 2, 2, 2, 2),
       albumin = c(1.5, NA, 1.5, 1.5, 1.5), bilirubin = c(5, 5, NA, 5, 5),
-      inr = rep(2.5, 5), creatinine = rep(0.6, 5), growth_z = c(-3, -3, -3, NA, -3),
-      dialysis = FALSE
+      inr = rep(2.5, 5), creatinine = rep(0.6, 5),
+      growth_z = c(-3, -3, -3, NA, -3), dialysis = FALSE
     ),
     "Missing inputs"
   )
@@ -601,7 +608,8 @@ test_that("PELD-Cr propagates missing CDC growth data by observation", {
       age_years = rep(2, 5),
       albumin = rep(1.5, 5), bilirubin = rep(5, 5),
       inr = rep(2.5, 5), creatinine = rep(0.6, 5),
-      age_at_measurement = rep(24, 5), sex = c("female", "female", NA, "female", "female"),
+      age_at_measurement = rep(24, 5),
+      sex = c("female", "female", NA, "female", "female"),
       height = c(75, NA, 75, 75, 75), weight = c(10, 10, 10, NA, 10),
       dialysis = FALSE
     ),
@@ -911,7 +919,7 @@ test_that("PELD-Cr rejects invalid ages at anthropometric measurement", {
 })
 
 test_that("PELD-Cr accepts entirely missing logical sex vectors", {
-  
+
   expect_warning(
     calculated <- peld_cr(
       age_years = rep(2, 3),
@@ -926,6 +934,6 @@ test_that("PELD-Cr accepts entirely missing logical sex vectors", {
     ),
     "Missing inputs"
   )
-  
+
   expect_equal(calculated, rep(NA_real_, 3))
 })

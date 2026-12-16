@@ -71,7 +71,9 @@ test_that("fib4 rejects nonpositive measurements", {
     for (value in c(0, -1)) {
       inputs <- baseline
       inputs[[name]] <- value
-      expect_error(do.call(fib4, inputs), "negative or zero|greater than 0", info = name)
+      expect_error(do.call(fib4, inputs),
+                   "negative or zero|greater than 0",
+                   info = name)
     }
   }
 })

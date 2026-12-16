@@ -23,18 +23,20 @@
 #' Commun. 2022 Nov;6(11):3175-3185. PMID: 35972345; PMCID: PMC9592767.
 #' doi: [10.1002/hep4.2065](https://dx.doi.org/10.1002/hep4.2065)
 #'
-#' * Gantzel RH, Deleuran T, Vilstrup H, Watson H, Jepsen P. The CIRrhotic Ascites
-#' Severity (CIRAS) model predicts hepatic hydrothorax at all stages of ascites.
-#' Clin Res Hepatol Gastroenterol. 2024 Oct;48(8):102452. PMID: 39179203. 
-#' doi: [10.1016/j.clinre.2024.102452](https://dx.doi.org/10.1016/j.clinre.2024.102452)
-#' 
+#' * Gantzel RH, Deleuran T, Vilstrup H, Watson H, Jepsen P. The CIRrhotic
+#' Ascites Severity (CIRAS) model predicts hepatic hydrothorax at all stages of
+#' ascites. Clin Res Hepatol Gastroenterol. 2024 Oct;48(8):102452.
+#' PMID: 39179203.
+#' doi: [10.1016/j.clinre.2024.102452](https://dx.doi.org/10.1016/j.clinre.2024.102452) # nolint: line_length_linter
+#'
 #' @param ascites_discomfort Numeric vector of patient-reported ascites
 #' discomfort on a visual analogue scale from 0 to 100.
 #' @param ascites_accumulation Logical vector indicating whether ascites
 #' accumulation is present.
 #' @param diuretics Logical vector indicating whether the patient is receiving
 #' diuretic treatment at the time of assessment.
-#' @param sodium Numeric vector of plasma sodium concentrations measured in mmol/L.
+#' @param sodium Numeric vector of plasma sodium concentrations measured in
+#' mmol/L.
 #'
 #' @returns Integer vector of CIRAS score.
 #' @export
@@ -90,8 +92,10 @@ ciras <- function(ascites_discomfort,
 
   ascites_group <- rep(NA_character_, n)
   ascites_group[which(!ascites_accumulation)] <- "no_accumulation"
-  ascites_group[which(ascites_accumulation & diuretics)] <- "accumulation_diuretics"
-  ascites_group[which(ascites_accumulation & !diuretics)] <- "accumulation_no_diuretics"
+  ascites_group[which(ascites_accumulation &
+                        diuretics)] <- "accumulation_diuretics"
+  ascites_group[which(ascites_accumulation &
+                        !diuretics)] <- "accumulation_no_diuretics"
 
   natrium_group <- rep(NA_character_, n)
   natrium_group[which(sodium >= 140)] <- "ge140"

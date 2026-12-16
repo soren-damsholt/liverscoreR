@@ -32,7 +32,7 @@
 #' This function does not support higher bilirubin thresholds for cholestatic
 #' liver diseases as of version 1.0.0.
 #'
-#' @references 
+#' @references
 #' * Child CG, Turcotte JG. Surgery and portal hypertension. Major Probl Clin
 #'   Surg. 1964;1:1-85. PMID: 4950264.
 #'
@@ -51,9 +51,9 @@
 #' @param he Numeric vector specifying hepatic encephalopathy grade according to
 #'  the West Haven criteria. Values must range from 0 to 4.
 #' @param units Character scalar specifying the measurement system. Use "US"
-#' (default) for bilirubin in mg/dL and albumin in g/dL, or "SI" for bilirubin in
-#' \eqn{\mu mol/L} and albumin in g/L. SI measurements are converted internally
-#' before score calculation.
+#' (default) for bilirubin in mg/dL and albumin in g/dL, or "SI" for bilirubin
+#' in \eqn{\mu mol/L} and albumin in g/L. SI measurements are converted
+#' internally before score calculation.
 #' @param bilirubin_conversion_factor Numeric conversion factor used to convert
 #' bilirubin from \eqn{\mu mol/L} to mg/dL. Default is 0.0584.
 #' @param albumin_conversion_factor Numeric conversion factor used to convert
@@ -188,7 +188,8 @@ cp_score <- function(bilirubin, albumin, inr, ascites, he,
   he_score[which(he %in% c(1, 2))] <- 2L
   he_score[which(he %in% c(3, 4))] <- 3L
 
-  score <- bilirubin_score + albumin_score + inr_score + ascites_score + he_score
+  score <- bilirubin_score + albumin_score +
+    inr_score + ascites_score + he_score
 
   score[missing] <- NA_integer_
 

@@ -36,7 +36,9 @@ test_that("elf validates every patient input type and length", {
     }
     inputs <- baseline
     inputs[[name]] <- numeric(0)
-    expect_error(do.call(elf, inputs), "at least one observation|same length", info = name)
+    expect_error(do.call(elf, inputs),
+                 "at least one observation|same length",
+                 info = name)
     inputs[[name]] <- rep(baseline[[name]], 2)
     expect_error(do.call(elf, inputs), "same length", info = name)
   }
@@ -79,7 +81,9 @@ test_that("elf rejects nonpositive measurements", {
     for (value in c(0, -1)) {
       inputs <- baseline
       inputs[[name]] <- value
-      expect_error(do.call(elf, inputs), "negative or zero|greater than 0", info = name)
+      expect_error(do.call(elf, inputs),
+                   "negative or zero|greater than 0",
+                   info = name)
     }
   }
 })

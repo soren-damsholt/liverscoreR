@@ -28,7 +28,7 @@
 #' implements the subsequent 2016 MELD-Na formulation adopted for
 #' livertransplant allocation in the United States.
 #'
-#' @references 
+#' @references
 #' * Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
 #'   Edwards E, Therneau TM. Hyponatremia and mortality among patients on the
 #'   liver-transplant waiting list. N Engl J Med. 2008;359(10):1018-1026.
@@ -38,7 +38,6 @@
 #'   Policy 9.1 (MELD Score). U.S. Department of Health and Human Services,
 #'   Health Resources and Services Administration (HRSA).
 #'   Implemented January 2016.
-#'   
 #'
 #' @seealso [meld()] for the original MELD score
 #'
@@ -131,8 +130,9 @@ meldna <- function(creatinine, bilirubin, inr, sodium,
 
   # Calculate MELD(i)
   meldi <- round(0.957 * log(creatinine) +
-    0.378 * log(bilirubin) +
-    1.120 * log(inr) + 0.643, digits = 10) * 10
+                   0.378 * log(bilirubin) +
+                   1.120 * log(inr) +
+                   0.643, digits = 10) * 10
 
   # If MELD(i) > 11, then calculate MELDNa
   index <- !is.na(meldi) & meldi > 11

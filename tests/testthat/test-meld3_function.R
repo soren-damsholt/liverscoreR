@@ -190,17 +190,17 @@ test_that("Input validation of NA handling", {
   expect_true(all(is.na(results)))
 })
 
-test_that("NA in a vector only produces a NA for the corresponding missing scores", {
-  expect_warning(result <- meld3(
-    sex = c("male", "female", "male", "female"),
-    age = c(22, 18, NA, 16),
-    creatinine = c(120, 130, 140, 150),
-    bilirubin = c(50, 60, 70, 90),
-    inr = c(1.5, 2.0, 2.5, 3.0),
-    sodium = c(NA, 136, 140, 150),
-    albumin = c(30, 40, 25, 20),
-    units = "SI"
-  ))
+test_that("NA in a vector only produces a NA for corresponding scores", {
+  expect_warning(
+    result <- meld3(sex = c("male", "female", "male", "female"),
+                    age = c(22, 18, NA, 16),
+                    creatinine = c(120, 130, 140, 150),
+                    bilirubin = c(50, 60, 70, 90),
+                    inr = c(1.5, 2.0, 2.5, 3.0),
+                    sodium = c(NA, 136, 140, 150),
+                    albumin = c(30, 40, 25, 20),
+                    units = "SI")
+  )
 
   expect_true(is.na(result[1]))
   expect_false(is.na(result[2]))

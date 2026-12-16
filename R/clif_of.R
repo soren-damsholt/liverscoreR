@@ -19,7 +19,7 @@
 #' If any required patient-level measurement is missing, the corresponding total
 #' CLIF-C OF score is returned as `NA`.
 #'
-#' @references 
+#' @references
 #' * Jalan R, Saliba F, Pavesi M, Amoros A, Moreau R, Ginès P,
 #'   Levesque E, Durand F, Angeli P, Caraceni P, Hopf C, Alessandria C,
 #'   Rodriguez E, Solis-Muñoz P, Laleman W, Trebicka J, Zeuzem S, Gustot T,
@@ -28,12 +28,12 @@
 #'   EASL-CLIF Consortium. Development and validation of a prognostic score to
 #'   predict mortality in patients with acute-on-chronic liver failure. J
 #'   Hepatol. 2014 Nov;61(5):1038-47. PMID: 24950482.
-#'   doi: [10.1016/j.jhep.2014.06.012](https://dx.doi.org/10.1016/j.jhep.2014.06.012)
+#'   doi: [10.1016/j.jhep.2014.06.012](https://dx.doi.org/10.1016/j.jhep.2014.06.012) #nolint: line_length_linter
 #' * Engelmann C, Thomsen KL, Zakeri N, Sheikh M, Agarwal B, Jalan R,
-#'   Mookerjee RP. Validation of CLIF-C ACLF score to define a threshold for 
+#'   Mookerjee RP. Validation of CLIF-C ACLF score to define a threshold for
 #'   futility of intensive care support for patients with acute-on-chronic liver
 #'   failure. Crit Care. 2018 Oct 10;22(1):254. PMID:30305132; PMCID:PMC6180662.
-#'   doi: [10.1186/s13054-018-2156-0](https://dx.doi.org/10.1186/s13054-018-2156-0)
+#'   doi: [10.1186/s13054-018-2156-0](https://dx.doi.org/10.1186/s13054-018-2156-0) #nolint: line_length_linter
 #'
 #' @seealso [clif_ad()] [clif_aclf()]
 #'
@@ -81,19 +81,23 @@
 #' )
 #' # 10
 #'
-#' # The function handles SI units and internally converts them to mg/dL before calculating the score.
+#' # The function handles SI units and internally converts them to mg/dL before
+#' # calculating the score.
 #' clif_of(120, 80, 2, 2, 70, 340,
 #'   rrt = FALSE, vasopressors = FALSE, units = "SI",
 #'   oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE
 #' )
 #' # 9
 #'
-#' # This function is fully vectorized, so it can calculate multiple values at once:
+#' # The function is fully vectorized, so it can calculate multiple
+#' # values at once:
 #' clif_of(
 #'   bilirubin = c(12, 8, 6), creatinine = c(3.3, 2, 1), inr = c(2, 1.8, 1.2),
-#'   encephalopathy = c(0, 2, 4), map = c(60, 70, 80), rrt = c(FALSE, TRUE, FALSE),
-#'   vasopressors = c(TRUE, FALSE, TRUE), units = "US", oxygen_ratio_type = "spo2",
-#'   oxygen_ratio = c(358, 350, 214), mechanical_ventilation = c(FALSE, TRUE, TRUE)
+#'   encephalopathy = c(0, 2, 4), map = c(60, 70, 80),
+#'   rrt = c(FALSE, TRUE, FALSE), vasopressors = c(TRUE, FALSE, TRUE),
+#'   oxygen_ratio = c(358, 350, 214),
+#'   units = "US", oxygen_ratio_type = "spo2",
+#'   mechanical_ventilation = c(FALSE, TRUE, TRUE)
 #' )
 #' # 12 12 13
 clif_of <- function(bilirubin, creatinine, inr, encephalopathy,
@@ -107,7 +111,8 @@ clif_of <- function(bilirubin, creatinine, inr, encephalopathy,
   # Input validation
   ## SCALAR SETTINGS
   .check_scalar_choice(units, c("US", "SI"), "units")
-  .check_scalar_choice(oxygen_ratio_type, c("pao2", "spo2"), "oxygen_ratio_type")
+  .check_scalar_choice(oxygen_ratio_type,
+                       c("pao2", "spo2"), "oxygen_ratio_type")
 
   ## NUMERIC INPUTS
   numeric_inputs <- list(
@@ -121,12 +126,12 @@ clif_of <- function(bilirubin, creatinine, inr, encephalopathy,
 
   ## NUMERIC TYPES
   if (!all(vapply(numeric_inputs, .is_numeric_or_na, logical(1)))) {
-    stop("Bilirubin, creatinine, INR, West-Haven grade, MAP and PaO2/SpO2 must be numeric")
+    stop("Bilirubin, creatinine, INR, West-Haven grade, MAP and PaO2/SpO2 must be numeric") #nolint: line_length_linter
   }
   ## CATEGORICAL SETTINGS/LENGTH
   if (any(!is.na(encephalopathy) &
-          !encephalopathy %in% 0:4)) {
-    stop("Encephalopathy (West-Haven grade) should be an integer between 0 and 4")
+            !encephalopathy %in% 0:4)) {
+    stop("Encephalopathy (West-Haven grade) should be an integer between 0 and 4") #nolint: line_length_linter
   }
 
   .check_logical(rrt, "Renal replacement therapy (rrt)")
@@ -165,7 +170,7 @@ clif_of <- function(bilirubin, creatinine, inr, encephalopathy,
       any(map <= 0, na.rm = TRUE) ||
       any(oxygen_ratio <= 0, na.rm = TRUE)
   ) {
-    stop("Bilirubin, creatinine, INR, MAP and PaO2/SpO2 must all be greater than 0")
+    stop("Bilirubin, creatinine, INR, MAP and PaO2/SpO2 must all be greater than 0") #nolint: line_length_linter
   }
 
   missing <- is.na(bilirubin) | is.na(creatinine) |

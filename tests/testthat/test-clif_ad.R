@@ -10,8 +10,12 @@ test_that("CLIF-C AD calculates scalar and vector scores correctly", {
   for (digits in c(0, 2, 4)) {
     expect_equal(
       clif_ad(50, 2, 2, 20, 137, digits = digits),
-      round(10 * (0.03 * 50 + 0.66 * log(2) + 1.71 * log(2) +
-        0.88 * log(20) - 0.05 * 137 + 8), digits)
+      round(10 * (0.03 * 50 +
+                    0.66 * log(2) +
+                    1.71 * log(2) +
+                    0.88 * log(20) -
+                    0.05 * 137 + 8),
+            digits)
     )
   }
 })
@@ -41,7 +45,9 @@ test_that("clif_ad validates every patient input type and length", {
     }
     inputs <- baseline
     inputs[[name]] <- numeric(0)
-    expect_error(do.call(clif_ad, inputs), "at least one observation", info = name)
+    expect_error(do.call(clif_ad, inputs),
+                 "at least one observation",
+                 info = name)
     inputs[[name]] <- rep(baseline[[name]], 2)
     expect_error(do.call(clif_ad, inputs), "same length", info = name)
   }
@@ -69,7 +75,8 @@ test_that("clif_ad propagates missing data only to the affected patient", {
 test_that("clif_ad rejects invalid rounding settings", {
   for (digits in list(-1, 1.5, NA, "2", TRUE, numeric(0), c(1, 2))) {
     expect_error(
-      clif_ad(age = 50, creatinine = 2, inr = 2, wbc = 20, sodium = 137, digits = digits),
+      clif_ad(age = 50, creatinine = 2, inr = 2,
+              wbc = 20, sodium = 137, digits = digits),
       "digits must be a single non-negative integer"
     )
   }

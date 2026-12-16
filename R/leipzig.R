@@ -18,10 +18,10 @@
 #'  score to be returned as NA. A warning is issued when missing values are
 #'  detected.
 #'
-#'  Rhodanine-positive hepatocytes contribute to the score only when quantitative
-#'  liver copper measurement is unavailbale. In this implementation,
-#'  `liver_copper = 0 or NA` is treated as an unavailable or unquantifiable liver
-#'  cipper measurement for this purpose.
+#'  Rhodanine-positive hepatocytes contribute to the score only when
+#'  quantitative liver copper measurement is unavailable. In this
+#'  implementation, `liver_copper = 0 or NA` is treated as an unavailable or
+#'  unquantifiable liver copper measurement for this purpose.
 #'
 #'  Urinary copper is scored relative to the supplied laboratory-specific upper
 #'  limit of normal (ULN). This allows observations from laboratories with
@@ -31,11 +31,11 @@
 #'  urinary copper is below 1 x ULN. A post-challenge urinary copper of at least
 #'  5 x ULN contributes 2 points.
 #'
-#' @references 
+#' @references
 #' European Association for the Study of the Liver. EASL-ERN Clinical Practice
 #' Guidelines on Wilson's disease. J Hepatol. 2025 Feb 22:S0168-8278(24)02706-5.
 #' PMID: 40089450.
-#' doi: [10.1016/j.jhep.2024.11.007](https://dx.doi.org/10.1016/j.jhep.2024.11.007) 
+#' doi: [10.1016/j.jhep.2024.11.007](https://dx.doi.org/10.1016/j.jhep.2024.11.007) #nolint: line_length_linter
 #'
 #' @param kayser_fleischer Logical vector indicating the presence of
 #'   Kayser-Fleischer rings.
@@ -102,8 +102,8 @@ leipzig <- function(kayser_fleischer, neurological_symptoms,
                     mutated_chromosomes) {
   # Input validation
   if (!is.character(neurological_symptoms) &&
-      !(is.logical(neurological_symptoms) &&
-        all(is.na(neurological_symptoms)))) {
+        !(is.logical(neurological_symptoms) &&
+            all(is.na(neurological_symptoms)))) {
     stop("neurological_symptoms must be a character vector")
   }
 
@@ -111,7 +111,7 @@ leipzig <- function(kayser_fleischer, neurological_symptoms,
   valid_neuro <- c("absent", "mild", "severe")
 
   if (any(!is.na(neurological_symptoms) &
-          !neurological_symptoms %in% valid_neuro)) {
+            !neurological_symptoms %in% valid_neuro)) {
     stop("neurological_symptoms must be one of 'absent', 'mild' or 'severe'")
   }
 
@@ -182,7 +182,7 @@ leipzig <- function(kayser_fleischer, neurological_symptoms,
   }
 
   if (any(!is.na(mutated_chromosomes) &
-          !mutated_chromosomes %in% 0:2)) {
+            !mutated_chromosomes %in% 0:2)) {
     stop("mutated_chromosomes must be 0, 1 or 2")
   }
 
@@ -204,11 +204,11 @@ leipzig <- function(kayser_fleischer, neurological_symptoms,
   }
 
   if (!is.null(penicillamine_copper) &&
-      any(penicillamine_copper < 0, na.rm = TRUE)) {
+        any(penicillamine_copper < 0, na.rm = TRUE)) {
     stop("penicillamine_copper cannot be negative")
   }
 
-  # Missing + warning
+  # Missing + warning #nolint: commented_code_linter
   missing <- is.na(kayser_fleischer) | is.na(neurological_symptoms) |
     is.na(ceruloplasmin) | is.na(haemolytic_anemia) |
     is.na(liver_copper) | is.na(rhodanine_granules) |
@@ -220,7 +220,8 @@ leipzig <- function(kayser_fleischer, neurological_symptoms,
   }
 
   if (any(missing)) {
-    warning("Missing inputs may affect component scoring; unspecified components default to 0")
+    warning("Missing inputs may affect component scoring;
+            unspecified components default to 0")
   }
 
 
@@ -247,12 +248,14 @@ leipzig <- function(kayser_fleischer, neurological_symptoms,
   anemia_score[which(haemolytic_anemia)] <- 1L
   anemia_score[which(!haemolytic_anemia)] <- 0L
 
-  # liver copper (Rhodanine should only trigger if liver_copper is missing or unquantifiable)
+  # liver copper (Rhodanine should only trigger
+  # if liver_copper is missing or unquantifiable)
   lcopper_score <- rep(0L, length(liver_copper))
   lcopper_score[which(liver_copper > 4)] <- 2L
   lcopper_score[which(liver_copper >= 0.8 & liver_copper <= 4)] <- 1L
   lcopper_score[which(liver_copper > 0 & liver_copper < 0.8)] <- -1L
-  lcopper_score[which(rhodanine_granules & (is.na(liver_copper) | liver_copper == 0))] <- 1L
+  lcopper_score[which(rhodanine_granules &
+                        (is.na(liver_copper) | liver_copper == 0))] <- 1L
 
   # urinary copper, add lab specific ULN.
   urinary_ratio <- urinary_copper / urinary_copper_uln

@@ -21,22 +21,22 @@
 #' between successive reference ages. The CDC calculation requires `height`,
 #' `weight`, `sex` and `age_at_measurement`.
 #'
-#' When `growth_z` is supplied, `age_at_measurement`, `sex`, `height` and `weight`
-#' are not required and must not also be supplied. `growth_z` must represent the
-#' minimum of the height-for-age and weight-for-age z-scores calculated using an
-#' appropriate pediatric growth reference.
+#' When `growth_z` is supplied, `age_at_measurement`, `sex`, `height` and
+#' `weight` are not required and must not also be supplied. `growth_z` must
+#' represent the minimum of the height-for-age and weight-for-age z-scores
+#' calculated using an appropriate pediatric growth reference.
 #'
 #'
 #' `age_years` and `age_at_measurement` may represent different age measures.
-#' `age_years` is the fractional calendar age at the time of most recent laboratory
-#' value used for the PELD-Cr calculation. Under the OPTN specification,
-#' fractional calendar age is calculated as the number of days between relevant
-#' laboratory date and the date of birth divided by 365.25.
+#' `age_years` is the fractional calendar age at the time of most recent
+#' laboratory value used for the PELD-Cr calculation. Under the OPTN
+#' specification, fractional calendar age is calculated as the number of days
+#' between relevant laboratory date and the date of birth divided by 365.25.
 #'
-#' `age_at_measurement` is the candidates age in months at the time the height and
-#' weight values were measured. If height and weight were measured on different
-#' dates, the OPTN calculation uses the most recent measurement date to determine
-#' the age for z-score calculation.
+#' `age_at_measurement` is the candidates age in months at the time the height
+#' and weight values were measured. If height and weight were measured on
+#' different dates, the OPTN calculation uses the most recent measurement date
+#' to determine the age for z-score calculation.
 #'
 #' Before calculation, albumin, bilirubin and INR values below 1 are set to 1.
 #' Albumin is bounded at 1.9g/dL for its score contribution. Bilirubin
@@ -47,15 +47,15 @@
 #' creatinine value of 1.3 mg/dL is used when `dialysis = TRUE`.
 #'
 #' The growth term uses the minimum of the CDC height-for-age and weight-for-age
-#' z-scores. This value is bounded between -5 and -2.1 before its contribution to
-#' the score is calculated.
+#' z-scores. This value is bounded between -5 and -2.1 before its contribution
+#' to the score is calculated.
 #'
 #' The component terms are combined as
 #' \deqn{PELD = (x + 1.5287) \times 10 + 2.82}
 #'
 #' where \eqn{x} is the sum of the age, albumin, bilirubin, INR, growth and
-#' creatinine terms. The resulting value is rounded to nearest integer and values
-#' below 6 are set to 6.
+#' creatinine terms. The resulting value is rounded to nearest integer and
+#' values below 6 are set to 6.
 #'
 #' The `units` argument applies only to laboratory measurements. Height must be
 #' supplied in centimeters and weight in kilograms regardless of the selected
@@ -73,7 +73,7 @@
 #'   PMID: 32306489.
 #'   doi: [10.1111/ajt.15925](https://dx.doi.org/10.1111/ajt.15925)
 #'
-#' * [Organ Procurement and Transplant Network (OPTN). MELD and PELD Calculator User Guide.](https://www.hrsa.gov/sites/default/files/hrsa/optn/policy-guid-change_impr-liv-alloc-meld-peld-sta-1a-sta-1b_liv.pdf)
+#' * [Organ Procurement and Transplant Network (OPTN). MELD and PELD Calculator User Guide.](https://www.hrsa.gov/sites/default/files/hrsa/optn/policy-guid-change_impr-liv-alloc-meld-peld-sta-1a-sta-1b_liv.pdf) #nolint: line_length_linter
 #'
 #'
 #' @param age_years Numeric vector of candidate age in fractional calendar years
@@ -284,7 +284,8 @@ peld_cr <- function(age_years, albumin, bilirubin, inr,
     }
 
     if (any(age_at_measurement < 0 | age_at_measurement >= 114, na.rm = TRUE)) {
-      stop("'age_at_measurement' must be greater or equal to 0 and less than 144 months")
+      stop("'age_at_measurement' must be greater or
+           equal to 0 and less than 144 months")
     }
 
     if (any(height <= 0, na.rm = TRUE)) {

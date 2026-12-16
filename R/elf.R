@@ -9,28 +9,30 @@
 #'   match the published formulas. Default (Centaur XP) uses this formula:
 #' \enumerate{
 #'   \item Centaur XP:
-#'   \deqn{ELF = 2.278 + 0.851 \times \log(HA) + 0.751 \times \log(PIIINP) + 0.394 \times \log(TIMP\text{-}1)}
+#'   \deqn{ELF = 2.278 + 0.851 \times \log(HA) + 0.751 \times \log(PIIINP) +
+#'    0.394 \times \log(TIMP\text{-}1)}
 #'   \item Centaur CP:
-#'   \deqn{ELF = 2.494 + 0.846 \times \log(HA) + 0.735 \times \log(PIIINP) + 0.391 \times \log(TIMP\text{-}1)}
+#'   \deqn{ELF = 2.494 + 0.846 \times \log(HA) + 0.735 \times \log(PIIINP) +
+#'    0.391 \times \log(TIMP\text{-}1)}
 #' }
 #'
 #'  According with the references, the formulas uses the natural logarithm ln.
 #'  The function automatically handles missing input values, and returns them as
 #'  NA values. Be sure your data is formatted correctly before calculating.
 #'
-#' @references 
+#' @references
 #' * Lichtinghagen R, Pietsch D, Bantel H, Manns MP, Brand K, Bahr MJ. The
 #' Enhanced Liver Fibrosis (ELF) score: normal values, influence factors and
 #' proposed cut-off values. J Hepatol. 2013 Aug;59(2):236-42.
-#' Erratum in: J Hepatol. 2013 Dec;59(6):1365. PMID: 23523583. 
-#' doi: [10.1016/j.jhep.2013.03.016](https://dx.doi.org/10.1016/j.jhep.2013.03.016)
-#' 
+#' Erratum in: J Hepatol. 2013 Dec;59(6):1365. PMID: 23523583.
+#' doi: [10.1016/j.jhep.2013.03.016](https://dx.doi.org/10.1016/j.jhep.2013.03.016) #nolint: line_length_linter
+#'
 #' * Day J, Patel P, Parkes J, Rosenberg W. Derivation and Performance of
 #' Standardized Enhanced Liver Fibrosis (ELF) Test Thresholds for the Detection
-#' and Prognosis of Liver Fibrosis. J Appl Lab Med. 2019 Mar;3(5):815-826. 
+#' and Prognosis of Liver Fibrosis. J Appl Lab Med. 2019 Mar;3(5):815-826.
 #' PMID: 31639756.
 #' doi: [10.1373/jalm.2018.027359](https://dx.doi.org/10.1373/jalm.2018.027359)
-#' 
+#'
 #' @seealso [fib4()]
 #'
 #' @param HA Numeric value/vector of Hyaluronic Acid (ng/mL)
@@ -47,11 +49,13 @@
 #' @export
 #'
 #' @examples
-#' ## Input vectors also calculate the score and returns a numeric vector of results.
-#' elf(HA = c(7, 8, 10), PIIINP = c(8, 8, 12), TIMP = c(9, 35, 29), platform = "centaur_xp")
-#' # 6.36 7.01 7.43
+#' ## Input vectors also calculate the score and returns a numeric vector of
+#' ## results.
+#' elf(HA = c(7, 8, 10), PIIINP = c(8, 8, 12),
+#'  TIMP = c(9, 35, 29), platform = "centaur_xp")
 #'
-elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") {
+#' # 6.36 7.01 7.43
+elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") { # nolint: object_name_linter
   ## Input validation
   numeric_inputs <- list(
     HA = HA,
@@ -65,10 +69,10 @@ elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") {
   }
 
   if (!is.numeric(digits) ||
-      length(digits) != 1L ||
-      is.na(digits) ||
-      digits < 0 ||
-      digits %% 1 != 0) {
+        length(digits) != 1L ||
+        is.na(digits) ||
+        digits < 0 ||
+        digits %% 1 != 0) {
     stop("digits must be a single non-negative integer")
   }
 
@@ -76,8 +80,8 @@ elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") {
   .check_scalar_choice(platform, c("centaur_xp", "centaur_cp"), "platform")
 
   if (any(HA <= 0, na.rm = TRUE) ||
-      any(PIIINP <= 0, na.rm = TRUE) ||
-      any(TIMP <= 0, na.rm = TRUE)) {
+        any(PIIINP <= 0, na.rm = TRUE) ||
+        any(TIMP <= 0, na.rm = TRUE)) {
     stop("HA, PIIINP and TIMP must all be greater than 0")
   }
 
@@ -86,7 +90,8 @@ elf <- function(HA, PIIINP, TIMP, digits = 2, platform = "centaur_xp") {
 
   .warn_missing(missing)
 
-  # Vector length validation (i.e. require that each vector has exactly same length).
+  # Vector length validation (i.e. require that each vector
+  # has exactly same length).
   # Except platform which may be a scalar setting.
   input_lengths <- c(
     length(HA),

@@ -163,7 +163,7 @@ test_that("Invalid input lenghts throws errors", {
                         ascites = "slight",
                         he = 2,
                         units = "SI"))
-  
+
   expect_error(cp_score(bilirubin = numeric(0),
                         albumin = 22,
                         inr = 2,

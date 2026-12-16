@@ -19,7 +19,7 @@
 #'   If one or more of the required input values are missing for an observation,
 #'   the corresponding MELD values is returned as "NA".
 #'
-#' @references 
+#' @references
 #' * Kamath PS, Wiesner RH, Malinchoc M, Kremers W, Therneau TM, Kosberg CL,
 #' D'Amico G, Dickson ER, Kim WR. A model to predict survival in patients with
 #' end-stage liver disease. Hepatology. 2001 Feb;33(2):464-70. PMID: 11172350.
@@ -30,12 +30,12 @@
 #' (MELD) and allocation of donor livers. Gastroenterology. 2003
 #' Jan;124(1):91-6. PMID: 12512033.
 #' doi: [10.1053/gast.2003.50016](https://dx.doi.org/10.1053/gast.2003.50016).
-#' 
+#'
 #' @seealso [meldna()], [meld3()]
 #'
 #' @param creatinine Serum creatinine in either mg/dL (US units) or \eqn{\mu}{u}
 #' mol/L (SI units).
-#' @param bilirubin Serum total bilirubin in either mg/dL (US units) or 
+#' @param bilirubin Serum total bilirubin in either mg/dL (US units) or
 #' \eqn{\mu}{u}mol/L (SI units).
 #' @param inr International normalized ratio of coagulation factor II, VII and
 #'   X.
@@ -58,7 +58,8 @@
 #'
 #' @examples
 #' # US units (mg/dL)
-#' meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = FALSE)
+#' meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0,
+#'      units = "US", dialysis = FALSE)
 #' # 20
 #'
 #' # or simply:
@@ -66,13 +67,15 @@
 #'
 #' # If the patient received dialysis at the time of sampling,
 #' # creatinine is hard-coded to 4.0, regardless of measured value.
-#' meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = TRUE)
+#' meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0,
+#'      units = "US", dialysis = TRUE)
 #' # 32
 #'
 #' # If you are using SI units, you need to change the "units" setting to "SI",
-#' # which will then automatically convert your values before caluculating a MELD score.
+#' # which will then automatically convert your values before
+#' # caluculating a MELD score.
 #' meld(creatinine = 120, bilirubin = 80, inr = 2.0, units = "SI")
-#' # should return 23
+#' # 23
 meld <- function(creatinine, bilirubin, inr, dialysis = FALSE, units = "US",
                  creatinine_conversion_factor = 0.0113,
                  bilirubin_conversion_factor = 0.0584,
@@ -126,11 +129,11 @@ meld <- function(creatinine, bilirubin, inr, dialysis = FALSE, units = "US",
 
   # Calculate meld
   meld <- (0.957 * log(creatinine) +
-    0.378 * log(bilirubin) +
-    1.120 * log(inr) +
-    0.643) * 10
+             0.378 * log(bilirubin) +
+             1.120 * log(inr) +
+             0.643) * 10
 
   meld[missing] <- NA_real_
 
-  return(round(meld, digits = digits))
+  round(meld, digits = digits)
 }

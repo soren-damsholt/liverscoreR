@@ -10,12 +10,12 @@
 #' where age is measured in years, WBC is measured in \eqn{10^9/L}, and
 #' \eqn{\log} denotes the natural logarithm.
 #'
-#'   The score is bounded between 0 and 100, as described in the original
-#'   reference by Jalan et al. Please note the specifications for calculating
-#'   the CLIF-C OF score in [clif_of()]. If any required patient-level measurement
-#'   is missing, the corresponding total CLIF-C ACLF score is returned as `NA`.
+#' The score is bounded between 0 and 100, as described in the original
+#' reference by Jalan et al. Please note the specifications for calculating
+#' the CLIF-C OF score in [clif_of()]. If any required patient-level measurement
+#' is missing, the corresponding total CLIF-C ACLF score is returned as `NA`.
 #'
-#' @references 
+#' @references
 #' * Jalan R, Saliba F, Pavesi M, Amoros A, Moreau R, Ginès P,
 #'   Levesque E, Durand F, Angeli P, Caraceni P, Hopf C, Alessandria C,
 #'   Rodriguez E, Solis-Muñoz P, Laleman W, Trebicka J, Zeuzem S, Gustot T,
@@ -24,13 +24,13 @@
 #'   EASL-CLIF Consortium. Development and validation of a prognostic score to
 #'   predict mortality in patients with acute-on-chronic liver failure. J
 #'   Hepatol. 2014 Nov;61(5):1038-47. PMID: 24950482.
-#'   doi: [10.1016/j.jhep.2014.06.012](https://dx.doi.org/10.1016/j.jhep.2014.06.012)
+#'   doi: [10.1016/j.jhep.2014.06.012](https://dx.doi.org/10.1016/j.jhep.2014.06.012) #nolint: line_length_linter
 #'
 #' * Engelmann C, Thomsen KL, Zakeri N, Sheikh M, Agarwal B, Jalan R,
 #'   Mookerjee RP. Validation of CLIF-C ACLF score to define a threshold for
 #'   futility of intensive care support for patients with acute-on-chronic liver
-#'   failure. Crit Care. 2018 Oct 10;22(1):254. PMID: 30305132;PMCID: PMC6180662 
-#'   doi: [10.1186/s13054-018-2156-0](https://dx.doi.org/10.1186/s13054-018-2156-0)
+#'   failure. Crit Care. 2018 Oct 10;22(1):254. PMID: 30305132;PMCID: PMC6180662
+#'   doi: [10.1186/s13054-018-2156-0](https://dx.doi.org/10.1186/s13054-018-2156-0) #nolint: line_length_linter
 #'
 #' @seealso [clif_of()] [clif_ad()]
 #'
@@ -81,7 +81,8 @@
 #' # 52 66 90
 clif_aclf <- function(age, wbc, bilirubin, creatinine, encephalopathy,
                       inr, map, oxygen_ratio, oxygen_ratio_type = "pao2",
-                      rrt = FALSE, vasopressors = FALSE, mechanical_ventilation = FALSE,
+                      rrt = FALSE, vasopressors = FALSE,
+                      mechanical_ventilation = FALSE,
                       units = "US", digits = 0) {
   # INPUT VALIDATION:
   numeric_inputs <- list(
@@ -126,10 +127,11 @@ clif_aclf <- function(age, wbc, bilirubin, creatinine, encephalopathy,
   )
 
   ## Input length validation
-  input_lengths <- c(age = length(age),
-                     wbc = length(wbc),
-                     clif_of = length(clif_of_score)
-                     )
+  input_lengths <- c(
+    age = length(age),
+    wbc = length(wbc),
+    clif_of = length(clif_of_score)
+  )
 
   if (length(unique(input_lengths)) != 1L) {
     stop("age, wbc and CLIF-C OF inputs must have the same length")

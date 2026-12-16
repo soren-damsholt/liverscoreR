@@ -16,7 +16,7 @@
 #' McPherson et al. reported poor performance in patients aged <=35 years
 #' and reduced specificity in patients aged >=65 years.
 #'
-#' @references 
+#' @references
 #' * Sterling RK, Lissen E, Clumeck N, Sola R, Correa MC, Montaner J,
 #'   S Sulkowski M, Torriani FJ, Dieterich DT, Thomas DL, Messinger D, Nelson M;
 #'   APRICOT Clinical Investigators. Development of a simple noninvasive index
@@ -28,14 +28,15 @@
 #'   Oliveira CP, Francque S, Van Gaal L, Schattenberg JM, Tiniakos D, Burt A,
 #'   Bugianesi E, Ratziu V, Day CP, Anstee QM. Age as a Confounding Factor for
 #'   the Accurate Non-Invasive Diagnosis of Advanced NAFLD Fibrosis. Am J
-#'   Gastroenterol. 2017 May;112(5):740-751. PMID: 27725647; PMCID: PMC5418560. 
-#'   doi: [10.1038/ajg.2016.453](https://dx.doi.org/10.1038/ajg.2016.453) 
+#'   Gastroenterol. 2017 May;112(5):740-751. PMID: 27725647; PMCID: PMC5418560.
+#'   doi: [10.1038/ajg.2016.453](https://dx.doi.org/10.1038/ajg.2016.453)
 #'
 #' @seealso [elf()]
 #'
 #' @param age Numeric vector of the age in years
 #' @param asat Numeric vector of aspartate aminotransferase (ASAT) in \eqn{U/L}
-#' @param platelets Platelet count measured in either \eqn{10^9/L} or \eqn{10^3/\mu L}
+#' @param platelets Platelet count measured in either \eqn{10^9/L} or
+#' \eqn{10^3/\mu L}
 #' @param alat Numeric vector of Alanine aminotransferase (ALAT) in \eqn{U/L}
 #' @param digits Single, non-negative integer, deciding the final rounding
 #'   (default = 2)
@@ -48,7 +49,10 @@
 #' # 2.08
 #'
 #' # The function also works on vectors of several measurements
-#' fib4(age = c(45, 35, 65), asat = c(64, 20, 230), platelets = c(120, 80, 86), alat = c(80, 14, 180))
+#' fib4(age = c(45, 35, 65),
+#'      asat = c(64, 20, 230),
+#'      platelets = c(120, 80, 86),
+#'      alat = c(80, 14, 180))
 #' # 2.68, 2.34, 12.96
 fib4 <- function(age, asat, platelets, alat, digits = 2) {
   ## Input validation
@@ -64,14 +68,16 @@ fib4 <- function(age, asat, platelets, alat, digits = 2) {
   }
 
   if (!is.numeric(digits) ||
-    length(digits) != 1L ||
-    is.na(digits) ||
-    digits < 0 ||
-    digits %% 1 != 0) {
+        length(digits) != 1L ||
+        is.na(digits) ||
+        digits < 0 ||
+        digits %% 1 != 0) {
     stop("digits must be a single non-negative integer")
   }
 
-  if (any(vapply(numeric_input, function(x) any(x <= 0, na.rm = TRUE), logical(1)))) {
+  if (any(vapply(numeric_input,
+                 function(x) any(x <= 0, na.rm = TRUE),
+                 logical(1)))) {
     stop("Input vectors cannot be negative or zero")
   }
 
@@ -88,9 +94,9 @@ fib4 <- function(age, asat, platelets, alat, digits = 2) {
 
   ## Age warning
   if (any(age >= 65 | age <= 35, na.rm = TRUE)) {
-    warning("Use with caution when interpreting results for patients aged \u2265
-            35 or \u2265 65 years, as the score has been shown to be less reliable
-            in these age groups")
+    warning("Use with caution when interpreting results for patients
+            aged \u2265 35 or \u2265 65 years, as the score has been shown to be
+            less reliable in these age groups")
   }
 
   ## Calculation

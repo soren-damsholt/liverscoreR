@@ -3,8 +3,10 @@ test_that("CLIF-C ACLF calculates from independently specified organ scores", {
   age <- c(50, 60, 70)
   wbc <- c(10, 20, 30)
   for (digits in c(0, 2, 4)) {
-    expected <- round(10 * (0.33 * c(6, 10, 18) + 0.04 * age +
-      0.63 * log(wbc) - 2), digits)
+    expected <- round(10 * (0.33 * c(6, 10, 18) +
+                              0.04 * age +
+                              0.63 * log(wbc) - 2),
+                      digits)
     expect_equal(
       clif_aclf(age, wbc, c(1, 6, 12), c(1, 2, 3.5), c(0, 2, 4),
         c(1, 2, 2.5), c(80, 70, 60), c(400, 340, 200),
@@ -19,8 +21,8 @@ test_that("CLIF-C ACLF calculates from independently specified organ scores", {
 test_that("CLIF-C ACLF bounds the final score between 0 and 100", {
   expect_equal(clif_aclf(1, 0.1, 1, 1, 0, 1, 80, 400), 0)
   expect_equal(clif_aclf(100, 1000, 12, 4, 4, 3, 60, 100,
-    vasopressors = TRUE
-  ), 100)
+                         vasopressors = TRUE),
+               100)
 })
 
 test_that("CLIF-C ACLF forwards units, oxygen type and treatment settings", {
@@ -60,14 +62,17 @@ test_that("CLIF-C ACLF rejects nonpositive age and WBC", {
         encephalopathy = 0, inr = 1, map = 80, oxygen_ratio = 400
       )
       args[[name]] <- value
-      expect_error(do.call(clif_aclf, args), paste0(name, " must be greater than 0"))
+      expect_error(do.call(clif_aclf, args),
+                   paste0(name, " must be greater than 0"))
     }
   }
 })
 
 test_that("CLIF-C ACLF propagates organ input validation", {
-  expect_error(clif_aclf(50, 10, 1, 1, 5, 1, 80, 400), "integer between 0 and 4")
-  expect_error(clif_aclf(50, 10, 1, 1, 0, 1, 80, 400, units = "si"), "units must be one of")
+  expect_error(clif_aclf(50, 10, 1, 1, 5, 1, 80, 400),
+               "integer between 0 and 4")
+  expect_error(clif_aclf(50, 10, 1, 1, 0, 1, 80, 400, units = "si"),
+               "units must be one of")
   expect_error(
     clif_aclf(50, 10, 1, 1, 0, 1, 80, 400, oxygen_ratio_type = "other"),
     "oxygen_ratio_type must be one of"
@@ -83,7 +88,8 @@ test_that("CLIF-C ACLF propagates organ input validation", {
 })
 
 test_that("clif_aclf validates every patient input type and length", {
-  baseline <- list(age = 50, wbc = 10, bilirubin = 1, creatinine = 1, encephalopathy = 0, inr = 1, map = 80, oxygen_ratio = 400)
+  baseline <- list(age = 50, wbc = 10, bilirubin = 1, creatinine = 1,
+                   encephalopathy = 0, inr = 1, map = 80, oxygen_ratio = 400)
   for (name in names(baseline)) {
     for (value in list("1", TRUE, factor("1"))) {
       inputs <- baseline
@@ -92,7 +98,9 @@ test_that("clif_aclf validates every patient input type and length", {
     }
     inputs <- baseline
     inputs[[name]] <- numeric(0)
-    expect_error(do.call(clif_aclf, inputs), "at least one observation", info = name)
+    expect_error(do.call(clif_aclf, inputs),
+                 "at least one observation",
+                 info = name)
     inputs[[name]] <- rep(baseline[[name]], 2)
     expect_error(do.call(clif_aclf, inputs), "same length", info = name)
   }
