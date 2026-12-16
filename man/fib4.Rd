@@ -11,7 +11,8 @@ fib4(age, asat, platelets, alat, digits = 2)
 
 \item{asat}{Numeric vector of aspartate aminotransferase (ASAT) in \eqn{U/L}}
 
-\item{platelets}{Platelet count measured in either \eqn{10^9/L} or \eqn{10^3/\mu L}}
+\item{platelets}{Platelet count measured in either \eqn{10^9/L} or
+\eqn{10^3/\mu L}}
 
 \item{alat}{Numeric vector of Alanine aminotransferase (ALAT) in \eqn{U/L}}
 
@@ -45,7 +46,10 @@ fib4(age = 45, asat = 45, platelets = 145, alat = 45)
 # 2.08
 
 # The function also works on vectors of several measurements
-fib4(age = c(45, 35, 65), asat = c(64, 20, 230), platelets = c(120, 80, 86), alat = c(80, 14, 180))
+fib4(age = c(45, 35, 65),
+     asat = c(64, 20, 230),
+     platelets = c(120, 80, 86),
+     alat = c(80, 14, 180))
 # 2.68, 2.34, 12.96
 }
 \references{

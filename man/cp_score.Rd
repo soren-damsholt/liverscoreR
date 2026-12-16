@@ -31,9 +31,9 @@ of ascites. Must be one of 'absent', 'slight' or 'moderate'.}
 the West Haven criteria. Values must range from 0 to 4.}
 
 \item{units}{Character scalar specifying the measurement system. Use "US"
-(default) for bilirubin in mg/dL and albumin in g/dL, or "SI" for bilirubin in
-\eqn{\mu mol/L} and albumin in g/L. SI measurements are converted internally
-before score calculation.}
+(default) for bilirubin in mg/dL and albumin in g/dL, or "SI" for bilirubin
+in \eqn{\mu mol/L} and albumin in g/L. SI measurements are converted
+internally before score calculation.}
 
 \item{bilirubin_conversion_factor}{Numeric conversion factor used to convert
 bilirubin from \eqn{\mu mol/L} to mg/dL. Default is 0.0584.}

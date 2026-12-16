@@ -74,10 +74,10 @@ practice, missing inputs are assigned 0 points rather than causing the total
 score to be returned as NA. A warning is issued when missing values are
 detected.
 
-Rhodanine-positive hepatocytes contribute to the score only when quantitative
-liver copper measurement is unavailbale. In this implementation,
-\verb{liver_copper = 0 or NA} is treated as an unavailable or unquantifiable liver
-cipper measurement for this purpose.
+Rhodanine-positive hepatocytes contribute to the score only when
+quantitative liver copper measurement is unavailable. In this
+implementation, \verb{liver_copper = 0 or NA} is treated as an unavailable or
+unquantifiable liver copper measurement for this purpose.
 
 Urinary copper is scored relative to the supplied laboratory-specific upper
 limit of normal (ULN). This allows observations from laboratories with
@@ -121,5 +121,5 @@ leipzig(
 European Association for the Study of the Liver. EASL-ERN Clinical Practice
 Guidelines on Wilson's disease. J Hepatol. 2025 Feb 22:S0168-8278(24)02706-5.
 PMID: 40089450.
-doi: \href{https://dx.doi.org/10.1016/j.jhep.2024.11.007}{10.1016/j.jhep.2024.11.007}
+doi: \href{https://dx.doi.org/10.1016/j.jhep.2024.11.007}{10.1016/j.jhep.2024.11.007} #nolint: line_length_linter
 }

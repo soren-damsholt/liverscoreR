@@ -33,9 +33,10 @@ X.}
 setting is changed to "SI", creatinine and bilirubin will be converted to
 mg/dL by multiplying their respective conversion factor.}
 
-\item{dialysis}{Logical parameter setting if the patient is on hemodialysis
-at the time of measurement (default = FALSE), if TRUE, then creatinine is
-hard-coded to 4.0 mg/dL before calculation.}
+\item{dialysis}{Logical parameter setting if the patient has received CVVHD
+or dialysis \eqn{\ge} 2 the prior week. (default = FALSE).
+If set to \code{TRUE}, creatinine is hard-coded to 4.0 \eqn{mg/dL}
+before calculation.}
 
 \item{creatinine_conversion_factor}{Factor multiplied to creatinine to
 convert from \eqn{\mu}{u} mol/L to mg/dL (default = 0.0113).}
@@ -109,5 +110,5 @@ Implemented January 2016.
 }
 }
 \seealso{
-\code{\link[=meld]{meld()}} for the original MELD score
+\code{\link[=meld]{meld()}} \code{\link[=meld3]{meld3()}}
 }

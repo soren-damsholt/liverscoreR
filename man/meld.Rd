@@ -25,9 +25,10 @@ mol/L (SI units).}
 \item{inr}{International normalized ratio of coagulation factor II, VII and
 X.}
 
-\item{dialysis}{Logical parameter setting if the patient is on hemodialysis
-at the time of measurement (default = FALSE), if TRUE, then creatinine is
-hard-coded to 4.0 mg/dL before calculation.}
+\item{dialysis}{Logical parameter setting if the patient has received CVVHD
+or dialysis \eqn{\ge} 2 the prior week. (default = FALSE).
+If set to \code{TRUE}, creatinine is hard-coded to 4.0 \eqn{mg/dL}
+before calculation.}
 
 \item{units}{Parameter setting if the measurements are based on "US" units
 (mg/dL) or SI units (\eqn{\mu}{u} mol/L). Default value is "US". If the
@@ -51,13 +52,14 @@ Calculates the Model for End-Stage Liver Disease (MELD).
 }
 \details{
 The MELD score is calculated from s-Creatinine, s-Bilirubin and
-s-inr. Creatinine is bounded between 1 and 4 mg/dL, while bilirubin and INR
-are bounded below at 1. Both US and SI units are applicable for this
-function, where SI units are automatically converted to mg/dl before
-calculation. If the patient has undertaken haemodialysis within 48 h of
-sample collection, the setting dialysis should be set to "yes", in which
-case creatinine is hardcoded to 4 (mg/dL). The MELD calculation follows
-this formula:
+s-inr. Creatinine is bounded between 1 and 4 \eqn{mg/dL}, while bilirubin
+and INR have a lower bound at 1. Both US and SI units are applicable for
+this function, where SI units are automatically converted to \eqn{mg/dL}
+before calculation. If a patient has received dialysis \eqn{\ge} 2 or
+\eqn{\ge 24 h} continuous veno-venous haemodialysis (CVVHD) the week prior
+to blood sampling, the setting dialysis should be set to \code{TRUE},
+in which case creatinine is hardcoded to 4 (\eqn{mg/dL}).
+The MELD calculation follows this formula:
 \enumerate{
 \deqn{MELD = 10 \times round(
    0.957 \times \log(Creatinine) +
@@ -69,21 +71,33 @@ the corresponding MELD values is returned as "NA".
 }
 \examples{
 # US units (mg/dL)
-meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = FALSE)
+meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0,
+     units = "US", dialysis = FALSE)
 # 20
 
 # or simply:
 meld(1.2, 3.0, 2.0)
 
-# If the patient received dialysis at the time of sampling,
-# creatinine is hard-coded to 4.0, regardless of measured value.
-meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0, units = "US", dialysis = TRUE)
+# If the patient has received dialysis 2 or more the week prior to sampling,
+# we should set the `dialysis` parameter to `TRUE`. This will hard-code the
+# creatinine value to 4.0, regardless of measured value.
+meld(creatinine = 1.2, bilirubin = 3.0, inr = 2.0,
+     units = "US", dialysis = TRUE)
 # 32
 
-# If you are using SI units, you need to change the "units" setting to "SI",
-# which will then automatically convert your values before caluculating a MELD score.
+# The `dialysis` setting works after unit conversion, and is therefore not
+# affected by the `units` setting.
+
+# If you are using SI units, you need to change the `units` setting to "SI",
+# which will then automatically convert your values before
+# caluculating the MELD score.
 meld(creatinine = 120, bilirubin = 80, inr = 2.0, units = "SI")
-# should return 23
+# 23
+
+# The MELD function is fully vectorized and can be applied to your entire
+# dataset.
+meld(c(120, 90, 70), c(80, 60, 45), c(2, 1.8, 1.6), units = "SI")
+# 23 18 15
 }
 \references{
 \itemize{

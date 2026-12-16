@@ -36,10 +36,10 @@ mg/dL.}
 
 \item{albumin}{Numeric vector of albumin measured as either g/L or g/dL}
 
-\item{dialysis}{Setting of if the patient has received \eqn{\geq}{>=} 2 dialysis treatments
-during the 7 days preceding creatinine measurement or \eqn{\geq}{>=} 24 hours of
-continuous veno-venous hemodialysis preceding the creatinine measurement
-(Default = FALSE).}
+\item{dialysis}{Setting of if the patient has received \eqn{\geq}{>=} 2
+dialysis treatments during the 7 days preceding creatinine measurement or
+\eqn{\geq}{>=} 24 hours of continuous veno-venous hemodialysis preceding the
+creatinine measurement (Default = FALSE).}
 
 \item{units}{Character specifying the units of the laboratory measurements.
 '"US"' expects creatinine and bilirubin in mg/dL and albumin in g/dL.
@@ -72,7 +72,8 @@ Bilirubin and INR have a lower bound of 1, so measurements below 1 are
 hardcoded to 1. Sodium is bounded between 125 and 137, and albumin is bounded
 between 1.5 and 3.5 g/dL. MELD 3.0 follow the following formula:
 \enumerate{
-\item If the patient age is \eqn{\geq}{>=} 18, the following formula is used:
+\item If the patient age is \eqn{\geq}{>=} 18,
+the following formula is used:
 \deqn{MELD 3.0 = (1.33 \times female) +
          4.56 \times \log(bilirubin) +
          0.82 \times (137 - sodium) -
@@ -137,7 +138,7 @@ Kim WR, Mannalithara A, Heimbach JK, Kamath PS, Asrani SK, Biggins SW,
 Wood NL, Gentry SE, Kwong AJ. MELD 3.0: The Model for End-Stage Liver
 Disease Updated for the Modern Era. Gastroenterology.
 2021 Dec;161(6):1887-1895.e4.PMID: 34481845; PMCID: PMC8608337.
-doi: \href{https://dx.doi.org/10.1053/j.gastro.2021.08.050}{10.1053/j.gastro.2021.08.050}
+doi: \href{https://dx.doi.org/10.1053/j.gastro.2021.08.050}{10.1053/j.gastro.2021.08.050} #nolint: line_length_linter
 }
 \seealso{
 \code{\link[=meld]{meld()}}, \code{\link[=meldna]{meldna()}}

@@ -100,19 +100,23 @@ clif_of(6, 2, 2, 2, 70, 340,
 )
 # 10
 
-# The function handles SI units and internally converts them to mg/dL before calculating the score.
+# The function handles SI units and internally converts them to mg/dL before
+# calculating the score.
 clif_of(120, 80, 2, 2, 70, 340,
   rrt = FALSE, vasopressors = FALSE, units = "SI",
   oxygen_ratio_type = "pao2", mechanical_ventilation = FALSE
 )
 # 9
 
-# This function is fully vectorized, so it can calculate multiple values at once:
+# The function is fully vectorized, so it can calculate multiple
+# values at once:
 clif_of(
   bilirubin = c(12, 8, 6), creatinine = c(3.3, 2, 1), inr = c(2, 1.8, 1.2),
-  encephalopathy = c(0, 2, 4), map = c(60, 70, 80), rrt = c(FALSE, TRUE, FALSE),
-  vasopressors = c(TRUE, FALSE, TRUE), units = "US", oxygen_ratio_type = "spo2",
-  oxygen_ratio = c(358, 350, 214), mechanical_ventilation = c(FALSE, TRUE, TRUE)
+  encephalopathy = c(0, 2, 4), map = c(60, 70, 80),
+  rrt = c(FALSE, TRUE, FALSE), vasopressors = c(TRUE, FALSE, TRUE),
+  oxygen_ratio = c(358, 350, 214),
+  units = "US", oxygen_ratio_type = "spo2",
+  mechanical_ventilation = c(FALSE, TRUE, TRUE)
 )
 # 12 12 13
 }
@@ -126,12 +130,12 @@ B, Samuel D, Bernardi M, Arroyo V; CANONIC study investigators of the
 EASL-CLIF Consortium. Development and validation of a prognostic score to
 predict mortality in patients with acute-on-chronic liver failure. J
 Hepatol. 2014 Nov;61(5):1038-47. PMID: 24950482.
-doi: \href{https://dx.doi.org/10.1016/j.jhep.2014.06.012}{10.1016/j.jhep.2014.06.012}
+doi: \href{https://dx.doi.org/10.1016/j.jhep.2014.06.012}{10.1016/j.jhep.2014.06.012} #nolint: line_length_linter
 \item Engelmann C, Thomsen KL, Zakeri N, Sheikh M, Agarwal B, Jalan R,
 Mookerjee RP. Validation of CLIF-C ACLF score to define a threshold for
 futility of intensive care support for patients with acute-on-chronic liver
 failure. Crit Care. 2018 Oct 10;22(1):254. PMID:30305132; PMCID:PMC6180662.
-doi: \href{https://dx.doi.org/10.1186/s13054-018-2156-0}{10.1186/s13054-018-2156-0}
+doi: \href{https://dx.doi.org/10.1186/s13054-018-2156-0}{10.1186/s13054-018-2156-0} #nolint: line_length_linter
 }
 }
 \seealso{

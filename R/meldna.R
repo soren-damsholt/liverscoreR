@@ -39,7 +39,7 @@
 #'   Health Resources and Services Administration (HRSA).
 #'   Implemented January 2016.
 #'
-#' @seealso [meld()] for the original MELD score
+#' @seealso [meld()] [meld3()]
 #'
 #' @param creatinine Serum creatinine in either mg/dL (US units) or \eqn{\mu}{u}
 #'   mol/L (SI units).
@@ -52,9 +52,7 @@
 #'   (mg/dL) or SI units (\eqn{\mu}{u} mol/L). Default value is "US". If the
 #'   setting is changed to "SI", creatinine and bilirubin will be converted to
 #'   mg/dL by multiplying their respective conversion factor.
-#' @param dialysis Logical parameter setting if the patient is on hemodialysis
-#'   at the time of measurement (default = FALSE), if TRUE, then creatinine is
-#'   hard-coded to 4.0 mg/dL before calculation.
+#' @inheritParams meld dialysis
 #' @param creatinine_conversion_factor Factor multiplied to creatinine to
 #'   convert from \eqn{\mu}{u} mol/L to mg/dL (default = 0.0113).
 #' @param bilirubin_conversion_factor Factor multiplied to bilirubin to convert

@@ -115,7 +115,7 @@ meld_data %>%
 ## You may notice that the setting for dialysis, is currently set as a scalar. 
 ## This means that it is setting every observation as dialysis == FALSE. For 
 ## MELD calculation it keeps the creatinine input unmodified. However if the 
-## subject has underwent dialysis at least twice in the past week the setting 
+## subject has received dialysis at least twice in the past week the setting 
 ## should be set to `TRUE` instead. This will in turn set the creatinine level
 ## to 4 mg/dL, regardles of the measured value.
 meld_data %>%

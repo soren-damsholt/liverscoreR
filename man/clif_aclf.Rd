@@ -110,12 +110,12 @@ B, Samuel D, Bernardi M, Arroyo V; CANONIC study investigators of the
 EASL-CLIF Consortium. Development and validation of a prognostic score to
 predict mortality in patients with acute-on-chronic liver failure. J
 Hepatol. 2014 Nov;61(5):1038-47. PMID: 24950482.
-doi: \href{https://dx.doi.org/10.1016/j.jhep.2014.06.012}{10.1016/j.jhep.2014.06.012}
+doi: \href{https://dx.doi.org/10.1016/j.jhep.2014.06.012}{10.1016/j.jhep.2014.06.012} #nolint: line_length_linter
 \item Engelmann C, Thomsen KL, Zakeri N, Sheikh M, Agarwal B, Jalan R,
 Mookerjee RP. Validation of CLIF-C ACLF score to define a threshold for
 futility of intensive care support for patients with acute-on-chronic liver
 failure. Crit Care. 2018 Oct 10;22(1):254. PMID: 30305132;PMCID: PMC6180662
-doi: \href{https://dx.doi.org/10.1186/s13054-018-2156-0}{10.1186/s13054-018-2156-0}
+doi: \href{https://dx.doi.org/10.1186/s13054-018-2156-0}{10.1186/s13054-018-2156-0} #nolint: line_length_linter
 }
 }
 \seealso{

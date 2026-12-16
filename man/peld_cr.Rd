@@ -100,21 +100,21 @@ S reference values are linearly interpolated when \code{age_at_measurement} fall
 between successive reference ages. The CDC calculation requires \code{height},
 \code{weight}, \code{sex} and \code{age_at_measurement}.
 
-When \code{growth_z} is supplied, \code{age_at_measurement}, \code{sex}, \code{height} and \code{weight}
-are not required and must not also be supplied. \code{growth_z} must represent the
-minimum of the height-for-age and weight-for-age z-scores calculated using an
-appropriate pediatric growth reference.
+When \code{growth_z} is supplied, \code{age_at_measurement}, \code{sex}, \code{height} and
+\code{weight} are not required and must not also be supplied. \code{growth_z} must
+represent the minimum of the height-for-age and weight-for-age z-scores
+calculated using an appropriate pediatric growth reference.
 
 \code{age_years} and \code{age_at_measurement} may represent different age measures.
-\code{age_years} is the fractional calendar age at the time of most recent laboratory
-value used for the PELD-Cr calculation. Under the OPTN specification,
-fractional calendar age is calculated as the number of days between relevant
-laboratory date and the date of birth divided by 365.25.
+\code{age_years} is the fractional calendar age at the time of most recent
+laboratory value used for the PELD-Cr calculation. Under the OPTN
+specification, fractional calendar age is calculated as the number of days
+between relevant laboratory date and the date of birth divided by 365.25.
 
-\code{age_at_measurement} is the candidates age in months at the time the height and
-weight values were measured. If height and weight were measured on different
-dates, the OPTN calculation uses the most recent measurement date to determine
-the age for z-score calculation.
+\code{age_at_measurement} is the candidates age in months at the time the height
+and weight values were measured. If height and weight were measured on
+different dates, the OPTN calculation uses the most recent measurement date
+to determine the age for z-score calculation.
 
 Before calculation, albumin, bilirubin and INR values below 1 are set to 1.
 Albumin is bounded at 1.9g/dL for its score contribution. Bilirubin
@@ -125,15 +125,15 @@ Creatinine is bounded between 0.2 and 1.3 mg/dL for its score contribution. A
 creatinine value of 1.3 mg/dL is used when \code{dialysis = TRUE}.
 
 The growth term uses the minimum of the CDC height-for-age and weight-for-age
-z-scores. This value is bounded between -5 and -2.1 before its contribution to
-the score is calculated.
+z-scores. This value is bounded between -5 and -2.1 before its contribution
+to the score is calculated.
 
 The component terms are combined as
 \deqn{PELD = (x + 1.5287) \times 10 + 2.82}
 
 where \eqn{x} is the sum of the age, albumin, bilirubin, INR, growth and
-creatinine terms. The resulting value is rounded to nearest integer and values
-below 6 are set to 6.
+creatinine terms. The resulting value is rounded to nearest integer and
+values below 6 are set to 6.
 
 The \code{units} argument applies only to laboratory measurements. Height must be
 supplied in centimeters and weight in kilograms regardless of the selected
@@ -175,6 +175,6 @@ ability of the pediatric end-stage liver disease score for young children
 awaiting liver transplant. Am J Transplant. 2021 Jan;21(1):222-228.
 PMID: 32306489.
 doi: \href{https://dx.doi.org/10.1111/ajt.15925}{10.1111/ajt.15925}
-\item \href{https://www.hrsa.gov/sites/default/files/hrsa/optn/policy-guid-change_impr-liv-alloc-meld-peld-sta-1a-sta-1b_liv.pdf}{Organ Procurement and Transplant Network (OPTN). MELD and PELD Calculator User Guide.}
+\item \href{https://www.hrsa.gov/sites/default/files/hrsa/optn/policy-guid-change_impr-liv-alloc-meld-peld-sta-1a-sta-1b_liv.pdf}{Organ Procurement and Transplant Network (OPTN). MELD and PELD Calculator User Guide.} #nolint: line_length_linter
 }
 }

@@ -16,7 +16,8 @@ accumulation is present.}
 \item{diuretics}{Logical vector indicating whether the patient is receiving
 diuretic treatment at the time of assessment.}
 
-\item{sodium}{Numeric vector of plasma sodium concentrations measured in mmol/L.}
+\item{sodium}{Numeric vector of plasma sodium concentrations measured in
+mmol/L.}
 }
 \value{
 Integer vector of CIRAS score.
@@ -51,9 +52,10 @@ Development and validation of the Cirrhotic Ascites Severity model-A
 patient-reported outcome-based model to predict 1-year mortality. Hepatol
 Commun. 2022 Nov;6(11):3175-3185. PMID: 35972345; PMCID: PMC9592767.
 doi: \href{https://dx.doi.org/10.1002/hep4.2065}{10.1002/hep4.2065}
-\item Gantzel RH, Deleuran T, Vilstrup H, Watson H, Jepsen P. The CIRrhotic Ascites
-Severity (CIRAS) model predicts hepatic hydrothorax at all stages of ascites.
-Clin Res Hepatol Gastroenterol. 2024 Oct;48(8):102452. PMID: 39179203.
-doi: \href{https://dx.doi.org/10.1016/j.clinre.2024.102452}{10.1016/j.clinre.2024.102452}
+\item Gantzel RH, Deleuran T, Vilstrup H, Watson H, Jepsen P. The CIRrhotic
+Ascites Severity (CIRAS) model predicts hepatic hydrothorax at all stages of
+ascites. Clin Res Hepatol Gastroenterol. 2024 Oct;48(8):102452.
+PMID: 39179203.
+doi: \href{https://dx.doi.org/10.1016/j.clinre.2024.102452}{10.1016/j.clinre.2024.102452} # nolint: line_length_linter
 }
 }

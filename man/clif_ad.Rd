@@ -36,12 +36,16 @@ AD) score.
 }
 \details{
 Calculates the CLIF-C Acute Decompensation (CLIF-C AD) score, as
-described by Jalan et al. (2015). The score was developed as a prognostic tool
-for assessing hospitalized patients with acutely decompensated cirrhosis, but
-not ACLF. If the patient has ACLF you should consider the \code{\link[=clif_aclf]{clif_aclf()}} score.
+described by Jalan et al. (2015). The score was developed as a prognostic
+tool for assessing hospitalized patients with acutely decompensated
+cirrhosis, but not ACLF. If the patient has ACLF you should consider the
+\code{\link[=clif_aclf]{clif_aclf()}} score.
 The CLIF-C AD score is calculated as:
 \deqn{10 \times \left(0.03 \times age + 0.66 \times \log(creatinine) +
-1.71 \times \log(INR) + 0.88 \times \log(WBC) - 0.05 \times sodium + 8 \right)
+1.71 \times \log(INR) +
+0.88 \times \log(WBC) -
+0.05 \times sodium +
+8 \right)
 }
 
 where age is measured in years, creatinine in mg/dL, WBC in
@@ -57,7 +61,8 @@ patient-level measurement is missing, the corresponding CLIF-C AD score is
 returned as NA.
 }
 \examples{
-clif_ad(age = 50, creatinine = 2, inr = 2, wbc = 20, sodium = 137, unit = "US")
+clif_ad(age = 50, creatinine = 2, inr = 2, wbc = 20,
+ sodium = 137, unit = "US")
 # 69
 
 # Arguments may also be supplied positionally:
@@ -65,7 +70,8 @@ clif_ad(50, 2, 2, 20, 137)
 # 69
 
 # Creatinine supplied in SI units is converted internally to mg/dL.
-clif_ad(age = 50, creatinine = 90, inr = 2, wbc = 20, sodium = 137, unit = "SI")
+clif_ad(age = 50, creatinine = 90, inr = 2, wbc = 20,
+ sodium = 137, unit = "SI")
 # 65
 
 # The function is fully vectorized:
@@ -85,5 +91,5 @@ Bernardi, M., Arroyo, V., CANONIC study investigators of the EASL-CLIF
 Consortium. The CLIF Consortium Acute Decompensation score (CLIF-C ADs) for
 prognosis of hospitalised cirrhotic patients without acute-on-chronic liver
 failure. J. Hepatol. 2015, 62 (4), 831–840.
-DOI: \href{https://dx.doi.org/10.1016/j.jhep.2014.11.012}{10.1016/j.jhep.2014.11.012}
+DOI: \href{https://dx.doi.org/10.1016/j.jhep.2014.11.012}{10.1016/j.jhep.2014.11.012} #nolint: line_length_linter
 }

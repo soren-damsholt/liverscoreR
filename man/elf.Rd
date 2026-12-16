@@ -37,9 +37,11 @@ analyzed your samples. This setting will change the model coefficients to
 match the published formulas. Default (Centaur XP) uses this formula:
 \enumerate{
 \item Centaur XP:
-\deqn{ELF = 2.278 + 0.851 \times \log(HA) + 0.751 \times \log(PIIINP) + 0.394 \times \log(TIMP\text{-}1)}
+\deqn{ELF = 2.278 + 0.851 \times \log(HA) + 0.751 \times \log(PIIINP) +
+   0.394 \times \log(TIMP\text{-}1)}
 \item Centaur CP:
-\deqn{ELF = 2.494 + 0.846 \times \log(HA) + 0.735 \times \log(PIIINP) + 0.391 \times \log(TIMP\text{-}1)}
+\deqn{ELF = 2.494 + 0.846 \times \log(HA) + 0.735 \times \log(PIIINP) +
+   0.391 \times \log(TIMP\text{-}1)}
 }
 
 According with the references, the formulas uses the natural logarithm ln.
@@ -47,10 +49,12 @@ The function automatically handles missing input values, and returns them as
 NA values. Be sure your data is formatted correctly before calculating.
 }
 \examples{
-## Input vectors also calculate the score and returns a numeric vector of results.
-elf(HA = c(7, 8, 10), PIIINP = c(8, 8, 12), TIMP = c(9, 35, 29), platform = "centaur_xp")
-# 6.36 7.01 7.43
+## Input vectors also calculate the score and returns a numeric vector of
+## results.
+elf(HA = c(7, 8, 10), PIIINP = c(8, 8, 12),
+ TIMP = c(9, 35, 29), platform = "centaur_xp")
 
+# 6.36 7.01 7.43
 }
 \references{
 \itemize{
@@ -58,7 +62,7 @@ elf(HA = c(7, 8, 10), PIIINP = c(8, 8, 12), TIMP = c(9, 35, 29), platform = "cen
 Enhanced Liver Fibrosis (ELF) score: normal values, influence factors and
 proposed cut-off values. J Hepatol. 2013 Aug;59(2):236-42.
 Erratum in: J Hepatol. 2013 Dec;59(6):1365. PMID: 23523583.
-doi: \href{https://dx.doi.org/10.1016/j.jhep.2013.03.016}{10.1016/j.jhep.2013.03.016}
+doi: \href{https://dx.doi.org/10.1016/j.jhep.2013.03.016}{10.1016/j.jhep.2013.03.016} #nolint: line_length_linter
 \item Day J, Patel P, Parkes J, Rosenberg W. Derivation and Performance of
 Standardized Enhanced Liver Fibrosis (ELF) Test Thresholds for the Detection
 and Prognosis of Liver Fibrosis. J Appl Lab Med. 2019 Mar;3(5):815-826.
