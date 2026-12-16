@@ -31,11 +31,12 @@
 #' Patient-level input vectors must all have the same length; scalar recycling
 #' of clinical measurements is not performed.
 #'
-#' @references Lai JC, Covinsky KE, Dodge JL, Boscardin WJ, Segev DL, Roberts
-#'   JP, Feng S. Development of a novel frailty index to predict mortality in
-#'   patients with end-stage liver disease. Hepatology. 2017 Aug;66(2):564-574.
-#'   doi: 10.1002/hep.29219. Epub 2017 Jun 28. PMID: 28422306; PMCID:
-#'   PMC5519430.
+#' @references 
+#'  Lai JC, Covinsky KE, Dodge JL, Boscardin WJ, Segev DL, Roberts
+#'  JP, Feng S. Development of a novel frailty index to predict mortality in
+#'  patients with end-stage liver disease. Hepatology. 2017 Aug;66(2):564-574.
+#'  PMID: 28422306; PMCID: PMC5519430.
+#'  doi: [10.1002/hep.29219](https://dx.doi.org/10.1002/hep.29219)
 #'
 #' @param grip1 Numeric vector of first grip measurement in kg.
 #' @param grip2 Numeric vector of second grip measurement in kg.

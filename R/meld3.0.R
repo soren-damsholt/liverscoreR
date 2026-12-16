@@ -34,11 +34,12 @@
 #' will stop if any age is below 12 years. Missing input values are
 #' automatically handled as NA values, and will produce NAs.
 #'
-#' @references Kim WR, Mannalithara A, Heimbach JK, Kamath PS, Asrani SK,
-#'   Biggins SW, Wood NL, Gentry SE, Kwong AJ. MELD 3.0: The Model for End-Stage
-#'   Liver Disease Updated for the Modern Era. Gastroenterology. 2021
-#'   Dec;161(6):1887-1895.e4. doi: 10.1053/j.gastro.2021.08.050. Epub 2021 Sep
-#'   3. PMID: 34481845; PMCID: PMC8608337.
+#' @references 
+#'  Kim WR, Mannalithara A, Heimbach JK, Kamath PS, Asrani SK, Biggins SW,
+#'  Wood NL, Gentry SE, Kwong AJ. MELD 3.0: The Model for End-Stage Liver
+#'  Disease Updated for the Modern Era. Gastroenterology. 
+#'  2021 Dec;161(6):1887-1895.e4.PMID: 34481845; PMCID: PMC8608337.
+#'  doi: [10.1053/j.gastro.2021.08.050](https://dx.doi.org/10.1053/j.gastro.2021.08.050)
 #'
 #' @seealso [meld()], [meldna()]
 #'

@@ -19,20 +19,21 @@
 #' If any required patient-level measurement is missing, the corresponding total
 #' CLIF-C OF score is returned as `NA`.
 #'
-#' @references Jalan R, Saliba F, Pavesi M, Amoros A, Moreau R, Ginès P,
+#' @references 
+#' * Jalan R, Saliba F, Pavesi M, Amoros A, Moreau R, Ginès P,
 #'   Levesque E, Durand F, Angeli P, Caraceni P, Hopf C, Alessandria C,
 #'   Rodriguez E, Solis-Muñoz P, Laleman W, Trebicka J, Zeuzem S, Gustot T,
 #'   Mookerjee R, Elkrief L, Soriano G, Cordoba J, Morando F, Gerbes A, Agarwal
 #'   B, Samuel D, Bernardi M, Arroyo V; CANONIC study investigators of the
 #'   EASL-CLIF Consortium. Development and validation of a prognostic score to
 #'   predict mortality in patients with acute-on-chronic liver failure. J
-#'   Hepatol. 2014 Nov;61(5):1038-47. doi: 10.1016/j.jhep.2014.06.012. Epub 2014
-#'   Jun 17. PMID: 24950482.
-#'
-#'   Engelmann, C., Thomsen, K.L., Zakeri, N. et al. Validation of CLIF-C ACLF
-#'   score to define a threshold for futility of intensive care support for
-#'   patients with acute-on-chronic liver failure. Crit Care 22, 254 (2018).
-#'   https://doi.org/10.1186/s13054-018-2156-0
+#'   Hepatol. 2014 Nov;61(5):1038-47. PMID: 24950482.
+#'   doi: [10.1016/j.jhep.2014.06.012](https://dx.doi.org/10.1016/j.jhep.2014.06.012)
+#' * Engelmann C, Thomsen KL, Zakeri N, Sheikh M, Agarwal B, Jalan R,
+#'   Mookerjee RP. Validation of CLIF-C ACLF score to define a threshold for 
+#'   futility of intensive care support for patients with acute-on-chronic liver
+#'   failure. Crit Care. 2018 Oct 10;22(1):254. PMID:30305132; PMCID:PMC6180662.
+#'   doi: [10.1186/s13054-018-2156-0](https://dx.doi.org/10.1186/s13054-018-2156-0)
 #'
 #' @seealso [clif_ad()] [clif_aclf()]
 #'

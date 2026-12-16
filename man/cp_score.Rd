@@ -97,7 +97,7 @@ cp_score(
 )
 
 
-# This function is fully vectorized, so you should be able to apply it to your
+# This function is fully vectorized, so you should be able to apply it to the
 # entire dataset:
 cp_score(
   bilirubin = c(20, 40, 60),
@@ -110,10 +110,12 @@ cp_score(
 # 5 10 15
 }
 \references{
-Child CG, Turcotte JG. Surgery and portal hypertension. Major
-Probl Clin Surg. 1964;1:1-85. PMID: 4950264.
-
-Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of
+\itemize{
+\item Child CG, Turcotte JG. Surgery and portal hypertension. Major Probl Clin
+Surg. 1964;1:1-85. PMID: 4950264.
+\item Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of
 the oesophagus for bleeding oesophageal varices. Br J Surg. 1973
-Aug;60(8):646-9. doi: 10.1002/bjs.1800600817. PMID: 4541913.
+Aug;60(8):646-9. PMID: 4541913.
+doi: \href{https://dx.doi.org/10.1002/bjs.1800600817}{10.1002/bjs.1800600817}
+}
 }

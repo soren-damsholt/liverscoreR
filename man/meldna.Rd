@@ -97,13 +97,16 @@ meldna(120, 80, 2, 125, unit = "SI", dialysis = TRUE)
 # 36
 }
 \references{
-Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
+\itemize{
+\item Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
 Edwards E, Therneau TM. Hyponatremia and mortality among patients on the
 liver-transplant waiting list. N Engl J Med. 2008;359(10):1018-1026.
-doi:10.1056/NEJMoa0801209.
-
-United Network for Organ Sharing (UNOS). Policy and system changes effective
-January 11, 2016, adding serum sodium to MELD calculation.
+doi: \href{https://dx.doi.org/10.1056/NEJMoa0801209}{10.1056/NEJMoa0801209}
+\item Organ Procurement and Transplantation Network (OPTN). OPTN Policies:
+Policy 9.1 (MELD Score). U.S. Department of Health and Human Services,
+Health Resources and Services Administration (HRSA).
+Implemented January 2016.
+}
 }
 \seealso{
 \code{\link[=meld]{meld()}} for the original MELD score

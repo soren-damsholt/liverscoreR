@@ -86,13 +86,18 @@ meld(creatinine = 120, bilirubin = 80, inr = 2.0, units = "SI")
 # should return 23
 }
 \references{
-Kamath PS, Wiesner RH, Malinchoc M, et al. A model to predict
-survival in patients with end-stage liver disease. Hepatology.
-2001;33(2):464-470.
-
-Kim WR, Mannalithara A, Heimbach JK, et al. MELD 3.0: The Model for
-End-Stage Liver Disease Updated for the Modern Era. Gastroenterology.
-2021;161(6):1887-1895.e4. doi:10.1053/j.gastro.2021.08.017.
+\itemize{
+\item Kamath PS, Wiesner RH, Malinchoc M, Kremers W, Therneau TM, Kosberg CL,
+D'Amico G, Dickson ER, Kim WR. A model to predict survival in patients with
+end-stage liver disease. Hepatology. 2001 Feb;33(2):464-70. PMID: 11172350.
+doi: \href{https://dx.doi.org/10.1053/jhep.2001.22172}{10.1053/jhep.2001.22172}.
+\item Wiesner R, Edwards E, Freeman R, Harper A, Kim R, Kamath P, Kremers W, Lake
+J, Howard T, Merion RM, Wolfe RA, Krom R; United Network for Organ Sharing
+Liver Disease Severity Score Committee. Model for end-stage liver disease
+(MELD) and allocation of donor livers. Gastroenterology. 2003
+Jan;124(1):91-6. PMID: 12512033.
+doi: \href{https://dx.doi.org/10.1053/gast.2003.50016}{10.1053/gast.2003.50016}.
+}
 }
 \seealso{
 \code{\link[=meldna]{meldna()}}, \code{\link[=meld3]{meld3()}}

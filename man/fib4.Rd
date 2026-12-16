@@ -49,18 +49,20 @@ fib4(age = c(45, 35, 65), asat = c(64, 20, 230), platelets = c(120, 80, 86), ala
 # 2.68, 2.34, 12.96
 }
 \references{
-Sterling RK, Lissen E, Clumeck N, Sola R, Correa MC, Montaner J,
+\itemize{
+\item Sterling RK, Lissen E, Clumeck N, Sola R, Correa MC, Montaner J,
 S Sulkowski M, Torriani FJ, Dieterich DT, Thomas DL, Messinger D, Nelson M;
 APRICOT Clinical Investigators. Development of a simple noninvasive index
 to predict significant fibrosis in patients with HIV/HCV coinfection.
-Hepatology. 2006 Jun;43(6):1317-25. doi: 10.1002/hep.21178. PMID: 16729309.
-
-McPherson S, Hardy T, Dufour JF, Petta S, Romero-Gomez M, Allison M,
+Hepatology. 2006 Jun;43(6):1317-25. PMID: 16729309.
+doi: \href{https://dx.doi.org/10.1002/hep.21178}{10.1002/hep.21178}
+\item McPherson S, Hardy T, Dufour JF, Petta S, Romero-Gomez M, Allison M,
 Oliveira CP, Francque S, Van Gaal L, Schattenberg JM, Tiniakos D, Burt A,
 Bugianesi E, Ratziu V, Day CP, Anstee QM. Age as a Confounding Factor for
 the Accurate Non-Invasive Diagnosis of Advanced NAFLD Fibrosis. Am J
-Gastroenterol. 2017 May;112(5):740-751. doi: 10.1038/ajg.2016.453. Epub
-2016 Oct 11. PMID: 27725647; PMCID: PMC5418560.
+Gastroenterol. 2017 May;112(5):740-751. PMID: 27725647; PMCID: PMC5418560.
+doi: \href{https://dx.doi.org/10.1038/ajg.2016.453}{10.1038/ajg.2016.453}
+}
 }
 \seealso{
 \code{\link[=elf]{elf()}}

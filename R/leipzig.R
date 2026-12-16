@@ -31,10 +31,11 @@
 #'  urinary copper is below 1 x ULN. A post-challenge urinary copper of at least
 #'  5 x ULN contributes 2 points.
 #'
-#' @references European Association for the Study of the Liver. EASL-ERN
-#'   Clinical Practice Guidelines on Wilson's disease. J Hepatol. 2025 Feb
-#'   22:S0168-8278(24)02706-5. doi: 10.1016/j.jhep.2024.11.007. Epub ahead of
-#'   print. PMID: 40089450.
+#' @references 
+#' European Association for the Study of the Liver. EASL-ERN Clinical Practice
+#' Guidelines on Wilson's disease. J Hepatol. 2025 Feb 22:S0168-8278(24)02706-5.
+#' PMID: 40089450.
+#' doi: [10.1016/j.jhep.2024.11.007](https://dx.doi.org/10.1016/j.jhep.2024.11.007) 
 #'
 #' @param kayser_fleischer Logical vector indicating the presence of
 #'   Kayser-Fleischer rings.

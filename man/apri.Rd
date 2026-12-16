@@ -55,5 +55,6 @@ apri(c(80, 100), c(45, 45), c(250, 250))
 Wai CT, Greenson JK, Fontana RJ, Kalbfleisch JD, Marrero JA, Conjeevaram HS,
 Lok AS. A simple noninvasive index can predict both significant fibrosis and
 cirrhosis in patients with chronic hepatitis C. Hepatology. 2003
-Aug;38(2):518-26. doi: 10.1053/jhep.2003.50346. PMID: 12883497.
+Aug;38(2):518-26. PMID: 12883497.
+doi: \href{https://dx.doi.org/10.1053/jhep.2003.50346}{10.1053/jhep.2003.50346}
 }

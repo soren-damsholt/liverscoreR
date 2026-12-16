@@ -25,18 +25,17 @@ Integer vector of CIRAS score.
 Calculates the CIRrhotic Ascites Severity (CIRAS) score.
 }
 \details{
-The CIRrhotic Ascites Severity (CIRAS) model combines patient-reported ascites
-discomfort, clinically assessed ascites accumulation, use of diuretics, and
-plasma sodium to calculate an integer score.
-CIRAS scores range from 0 to 6, with higher scores reflecting more severe
-ascites-related disease burden.
+The CIRrhotic Ascites Severity (CIRAS) model combines
+patient-reported ascites discomfort, clinically assessed ascites
+accumulation, use of diuretics, and plasma sodium to calculate an integer
+score. CIRAS scores range from 0 to 6, with higher scores reflecting more
+severe ascites-related disease burden.
 
 Ascites discomfort is assessed using a visual analogue scale from 0 to 100.
-Ascites accumulation is classified by clinical examination for presence/absence
-of ascites. If present, use of diuretics is used to stratify patients into two
-ascites groups.
-Plasma sodium is categorized according to the thresholds defined in the
-origial CIRAS model.
+Ascites accumulation is classified by clinical examination for
+presence/absence of ascites. If present, use of diuretics is used to stratify
+patients into two ascites groups. Plasma sodium is categorized according to
+the thresholds defined in the origial CIRAS model.
 
 Missing required data will result in an NA score for the corresponding
 observation.
@@ -46,14 +45,15 @@ ciras(50, ascites_accumulation = TRUE, diuretics = FALSE, sodium = 140)
 # 2
 }
 \references{
-Gantzel RH, Aagaard NK, Vilstrup H, Watson H, Grønbæk H, Jepsen P.
+\itemize{
+\item Gantzel RH, Aagaard NK, Vilstrup H, Watson H, Grønbæk H, Jepsen P.
 Development and validation of the Cirrhotic Ascites Severity model-A
 patient-reported outcome-based model to predict 1-year mortality. Hepatol
-Commun. 2022 Nov;6(11):3175-3185. doi: 10.1002/hep4.2065. Epub 2022 Aug 16.
-PMID: 35972345; PMCID: PMC9592767.
-
-Gantzel RH, Deleuran T, Vilstrup H, Watson H, Jepsen P. The CIRrhotic Ascites
+Commun. 2022 Nov;6(11):3175-3185. PMID: 35972345; PMCID: PMC9592767.
+doi: \href{https://dx.doi.org/10.1002/hep4.2065}{10.1002/hep4.2065}
+\item Gantzel RH, Deleuran T, Vilstrup H, Watson H, Jepsen P. The CIRrhotic Ascites
 Severity (CIRAS) model predicts hepatic hydrothorax at all stages of ascites.
-Clin Res Hepatol Gastroenterol. 2024 Oct;48(8):102452. doi:
-10.1016/j.clinre.2024.102452. Epub 2024 Aug 22. PMID: 39179203.
+Clin Res Hepatol Gastroenterol. 2024 Oct;48(8):102452. PMID: 39179203.
+doi: \href{https://dx.doi.org/10.1016/j.clinre.2024.102452}{10.1016/j.clinre.2024.102452}
+}
 }

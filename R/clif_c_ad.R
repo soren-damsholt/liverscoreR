@@ -31,7 +31,8 @@
 #'   Bernardi, M., Arroyo, V., CANONIC study investigators of the EASL-CLIF
 #'   Consortium. The CLIF Consortium Acute Decompensation score (CLIF-C ADs) for
 #'   prognosis of hospitalised cirrhotic patients without acute-on-chronic liver
-#'   failure. J. Hepatol. 2015, 62 (4), 831–840. DOI: 10.1016/j.jhep.2014.11.012
+#'   failure. J. Hepatol. 2015, 62 (4), 831–840. 
+#'   DOI: [10.1016/j.jhep.2014.11.012](https://dx.doi.org/10.1016/j.jhep.2014.11.012)
 #'
 #' @param age Numeric vector of age in years.
 #' @param creatinine Numeric vector of creatinine in mg/dL (default) or

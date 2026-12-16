@@ -28,13 +28,17 @@
 #' implements the subsequent 2016 MELD-Na formulation adopted for
 #' livertransplant allocation in the United States.
 #'
-#' @references Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
-#' Edwards E, Therneau TM. Hyponatremia and mortality among patients on the
-#' liver-transplant waiting list. N Engl J Med. 2008;359(10):1018-1026.
-#' doi:10.1056/NEJMoa0801209.
+#' @references 
+#' * Kim WR, Biggins SW, Kremers WK, Wiesner RH, Kamath PS, Benson JT,
+#'   Edwards E, Therneau TM. Hyponatremia and mortality among patients on the
+#'   liver-transplant waiting list. N Engl J Med. 2008;359(10):1018-1026.
+#'   doi: [10.1056/NEJMoa0801209](https://dx.doi.org/10.1056/NEJMoa0801209)
 #'
-#' United Network for Organ Sharing (UNOS). Policy and system changes effective
-#' January 11, 2016, adding serum sodium to MELD calculation.
+#' * Organ Procurement and Transplantation Network (OPTN). OPTN Policies:
+#'   Policy 9.1 (MELD Score). U.S. Department of Health and Human Services,
+#'   Health Resources and Services Administration (HRSA).
+#'   Implemented January 2016.
+#'   
 #'
 #' @seealso [meld()] for the original MELD score
 #'

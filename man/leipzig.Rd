@@ -118,8 +118,8 @@ leipzig(
 # 2, 5, 12
 }
 \references{
-European Association for the Study of the Liver. EASL-ERN
-Clinical Practice Guidelines on Wilson's disease. J Hepatol. 2025 Feb
-22:S0168-8278(24)02706-5. doi: 10.1016/j.jhep.2024.11.007. Epub ahead of
-print. PMID: 40089450.
+European Association for the Study of the Liver. EASL-ERN Clinical Practice
+Guidelines on Wilson's disease. J Hepatol. 2025 Feb 22:S0168-8278(24)02706-5.
+PMID: 40089450.
+doi: \href{https://dx.doi.org/10.1016/j.jhep.2024.11.007}{10.1016/j.jhep.2024.11.007}
 }

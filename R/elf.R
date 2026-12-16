@@ -18,8 +18,19 @@
 #'  The function automatically handles missing input values, and returns them as
 #'  NA values. Be sure your data is formatted correctly before calculating.
 #'
-#' @references reference
-#'
+#' @references 
+#' * Lichtinghagen R, Pietsch D, Bantel H, Manns MP, Brand K, Bahr MJ. The
+#' Enhanced Liver Fibrosis (ELF) score: normal values, influence factors and
+#' proposed cut-off values. J Hepatol. 2013 Aug;59(2):236-42.
+#' Erratum in: J Hepatol. 2013 Dec;59(6):1365. PMID: 23523583. 
+#' doi: [10.1016/j.jhep.2013.03.016](https://dx.doi.org/10.1016/j.jhep.2013.03.016)
+#' 
+#' * Day J, Patel P, Parkes J, Rosenberg W. Derivation and Performance of
+#' Standardized Enhanced Liver Fibrosis (ELF) Test Thresholds for the Detection
+#' and Prognosis of Liver Fibrosis. J Appl Lab Med. 2019 Mar;3(5):815-826. 
+#' PMID: 31639756.
+#' doi: [10.1373/jalm.2018.027359](https://dx.doi.org/10.1373/jalm.2018.027359)
+#' 
 #' @seealso [fib4()]
 #'
 #' @param HA Numeric value/vector of Hyaluronic Acid (ng/mL)

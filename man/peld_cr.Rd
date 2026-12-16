@@ -172,8 +172,9 @@ peld_cr(
 \itemize{
 \item Hsu E, Schladt DP, Wey A, Perito ER, Israni AK. Improving the predictive
 ability of the pediatric end-stage liver disease score for young children
-awaiting liver transplant. Am J Transplant. 2021 Jan;21(1):222-228. doi:
-10.1111/ajt.15925. Epub 2020 May 29. PMID: 32306489.
+awaiting liver transplant. Am J Transplant. 2021 Jan;21(1):222-228.
+PMID: 32306489.
+doi: \href{https://dx.doi.org/10.1111/ajt.15925}{10.1111/ajt.15925}
 \item \href{https://www.hrsa.gov/sites/default/files/hrsa/optn/policy-guid-change_impr-liv-alloc-meld-peld-sta-1a-sta-1b_liv.pdf}{Organ Procurement and Transplant Network (OPTN). MELD and PELD Calculator User Guide.}
 }
 }

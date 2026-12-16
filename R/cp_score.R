@@ -32,12 +32,14 @@
 #' This function does not support higher bilirubin thresholds for cholestatic
 #' liver diseases as of version 1.0.0.
 #'
-#' @references Child CG, Turcotte JG. Surgery and portal hypertension. Major
-#' Probl Clin Surg. 1964;1:1-85. PMID: 4950264.
+#' @references 
+#' * Child CG, Turcotte JG. Surgery and portal hypertension. Major Probl Clin
+#'   Surg. 1964;1:1-85. PMID: 4950264.
 #'
-#' Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of
-#' the oesophagus for bleeding oesophageal varices. Br J Surg. 1973
-#' Aug;60(8):646-9. doi: 10.1002/bjs.1800600817. PMID: 4541913.
+#' * Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of
+#'   the oesophagus for bleeding oesophageal varices. Br J Surg. 1973
+#'   Aug;60(8):646-9. PMID: 4541913.
+#'   doi: [10.1002/bjs.1800600817](https://dx.doi.org/10.1002/bjs.1800600817)
 #'
 #' @param bilirubin Numeric vector of serum bilirubin concentrations in mg/dL
 #'  when `units` = "US" or \eqn{\mu mol/L} when `units` = "SI".
@@ -80,7 +82,7 @@
 #' )
 #'
 #'
-#' # This function is fully vectorized, so you should be able to apply it to your
+#' # This function is fully vectorized, so you should be able to apply it to the
 #' # entire dataset:
 #' cp_score(
 #'   bilirubin = c(20, 40, 60),
